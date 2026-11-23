@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Stay Kazakhstan – Stay. Explore. Belong.</title>
+  <link rel="stylesheet" href="css/styles.css?v=20261124-map">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- HERO: ДИНАМИЧЕСКИЙ ФОН ГОРОДА + ЧИСТЫЙ ЗАГОЛОВОК + КАРТА С ФОТО ГОРОДА + 3 СНОСКИ + ПОИСК -->
+    <section class="hero" id="hero-section">
+      <div class="hero-city-bg" id="hero-city-bg" aria-hidden="true"></div>
+      <div class="hero-city-overlay" aria-hidden="true"></div>
+
+      <div class="container" style="position:relative;z-index:2">
+        <div class="hero-clean-top">
+          <h1 class="hero-three-words">
+            <span data-i18n="hero_title_1">Stay.</span>
+            <em data-i18n="hero_title_2">Explore.</em>
+            <span data-i18n="hero_title_3">Belong.</span>
+          </h1>
+        </div>
+
+        <!-- СРЕДНИЙ БЛОК: ВЕКТОРНАЯ КАРТА КАЗАХСТАНА + 3 ПРИЧИНЫ-СНОСКИ СПРАВА -->
+        <div class="hero-map-reasons-grid">
+          <div class="kz-map-card" aria-label="Interactive Map of Kazakhstan">
+            <!-- Мягкий фотофон выбранного города под векторной картой -->
+            <div class="kz-map-bg" id="kz-map-bg" aria-hidden="true"></div>
+            <div class="kz-map-bg-tint" aria-hidden="true"></div>
+
+            <div class="kz-map-head" style="position:relative;z-index:2">
+              <span data-i18n="map_hint">Tap a city pin, use arrows or swipe to explore</span>
+              <div class="map-city-controls" aria-label="Map city controls">
+                <button type="button" class="map-step" id="map-city-prev" aria-label="Previous city">←</button>
+                <span class="map-selected-pill" aria-live="polite">
+                <span class="map-pulse-dot"></span>
+                <strong id="map-active-city">Almaty</strong>
+                </span>
+                <button type="button" class="map-step" id="map-city-next" aria-label="Next city">→</button>
+              </div>
+            </div>
+
+            <svg id="kz-svg-map" viewBox="0 0 1000 500" class="kz-svg" style="position:relative;z-index:2" role="group" aria-label="Interactive map of Kazakhstan">
+              <defs>
+                <linearGradient id="kz-land-fill" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#315f55"/>
+                  <stop offset="1" stop-color="#1b433d"/>
+                </linearGradient>
+                <filter id="kz-land-glow" x="-15%" y="-15%" width="130%" height="140%">
+                  <feGaussianBlur stdDeviation="10"/>
+                </filter>
+                <!-- Public-domain Natural Earth Kazakhstan outline, projected to the city network. -->
+                <path id="kz-land-shape" d="
+                  M 871.7,217.6 L 857.9,235.7 L 842.8,238.3 L 841.9,265.5 L 831.8,277.8 L 795.7,268.8 L 782.6,317.5 L 773.3,323.5 L 737.3,334.4 L 753.7,381.6 L 741.2,388.7 L 742.6,404.1 L 731.4,400.2 L 722.3,390.4 L 695.3,387.6 L 665.2,386.8 L 658.6,389.8 L 632.7,378.4 L 622.4,384.0 L 619.6,400.0 L 589.6,390.7 L 577.7,394.5 L 573.6,406.4 L 563.2,411.4 L 539.2,430.4 L 531.3,449.8 L 524.5,450.0 L 519.5,437.1 L 496.4,436.2 L 492.7,414.0 L 483.8,413.8 L 485.2,386.6 L 463.4,366.7 L 432.2,368.8 L 410.9,372.8 L 393.6,348.3 L 378.7,338.0 L 350.5,318.6 L 347.1,316.2 L 300.3,332.3 L 301.0,432.4 L 291.7,433.8 L 279.0,412.5 L 266.7,404.9 L 246.1,410.5 L 238.0,419.5 L 237.0,412.9 L 241.5,401.6 L 238.0,392.1 L 216.9,382.9 L 208.7,358.5 L 198.7,351.6 L 198.1,342.8 L 215.8,345.3 L 216.5,325.5 L 231.9,321.1 L 247.8,325.1 L 251.1,298.6 L 247.8,281.8 L 229.7,283.1 L 214.2,276.5 L 193.1,288.4 L 176.2,294.1 L 167.0,289.7 L 168.8,275.8 L 157.2,257.6 L 143.7,258.4 L 128.3,239.9 L 138.8,219.3 L 133.5,213.8 L 148.0,184.0 L 166.7,199.7 L 168.9,179.9 L 206.5,150.3 L 234.9,149.6 L 274.9,168.4 L 296.5,179.4 L 315.7,168.0 L 344.6,167.4 L 367.8,181.5 L 373.1,173.4 L 398.6,174.6 L 403.2,161.7 L 373.7,143.0 L 391.2,129.8 L 387.8,122.4 L 405.2,115.3 L 392.1,96.7 L 400.4,87.5 L 468.5,78.0 L 477.3,71.3 L 522.8,61.3 L 539.2,50.0 L 571.8,55.9 L 577.6,84.0 L 596.5,77.4 L 619.9,86.7 L 618.4,101.5 L 635.8,99.9 L 681.4,74.3 L 674.7,82.8 L 697.9,103.8 L 738.6,172.8 L 748.2,158.6 L 773.3,174.2 L 799.4,167.3 L 809.4,172.1 L 818.2,187.8 L 830.9,193.1 L 838.6,204.7 L 862.1,201.0 L 871.7,217.6 Z"/>
+                <clipPath id="kz-land-clip">
+                  <use href="#kz-land-shape"/>
+                </clipPath>
+                <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <use href="#kz-land-shape" class="kz-land-shadow"/>
+              <use href="#kz-land-shape" class="kz-land-fill"/>
+              <g class="kz-land-contours" clip-path="url(#kz-land-clip)" aria-hidden="true">
+                <path d="M 165,146 C 300,110 390,122 515,105 S 745,105 860,157"/>
+                <path d="M 169,202 C 305,171 427,190 548,163 S 766,170 884,211"/>
+                <path d="M 181,263 C 307,229 421,248 540,229 S 755,231 856,270"/>
+                <path d="M 207,315 C 329,287 433,309 552,286 S 728,292 819,321"/>
+                <path d="M 281,350 C 380,336 461,356 548,342 S 681,350 757,365"/>
+              </g>
+              <use href="#kz-land-shape" class="kz-land-outline"/>
+
+              <!-- Пунктирные маршруты строго по откалиброванным координатам городов внутри карты -->
+              <g id="kz-map-routes" class="kz-routes" fill="none" stroke="#e2b453" stroke-width="2" stroke-dasharray="6 6" stroke-opacity="0.88"></g>
+
+              <!-- Кликабельные города -->
+              <g id="kz-map-pins"></g>
+            </svg>
+          </div>
+
+          <!-- Правая колонка: 3 сноски — причины выбрать Grand Stay -->
+          <div class="reasons-callouts">
+            <div class="reason-box">
+              <div class="reason-box__num">01</div>
+              <div>
+                <b data-i18n="r1_title">15 Cities · One Network</b>
+                <span data-i18n="r1_desc">Direct reservations across Almaty, Astana, Shymkent, Aktau, Turkestan &amp; 10 more cities.</span>
+              </div>
+            </div>
+
+            <div class="reason-box">
+              <div class="reason-box__num">02</div>
+              <div>
+                <b data-i18n="r2_title">From $35 to $450 / Night</b>
+                <span data-i18n="r2_desc">Smart capsule rooms, 4★ business boutiques, and flagship 5★ mountain &amp; skyline suites.</span>
+              </div>
+            </div>
+
+            <div class="reason-box">
+              <div class="reason-box__num">03</div>
+              <div>
+                <b data-i18n="r3_title">Zero Overbooking Lock</b>
+                <span data-i18n="r3_desc">Real-time PostgreSQL room locking with instant confirmation and Booking.com iCal sync.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- НИЖНИЙ БЛОК: ФИЛЬТРЫ И ПОИСК ОТЕЛЕЙ -->
+        <div class="hero-search-dock">
+          <div class="quick-dates" id="quick-dates">
+            <button type="button" class="quick-pill is-active" data-days-offset="1" data-nights="3" data-i18n="qd_1">Tomorrow · 3 nights</button>
+            <button type="button" class="quick-pill" data-days-offset="1" data-nights="1" data-i18n="qd_2">Quick Stay · 1 night</button>
+            <button type="button" class="quick-pill" data-days-offset="4" data-nights="2" data-i18n="qd_3">Weekend · 2 nights</button>
+            <button type="button" class="quick-pill" data-days-offset="7" data-nights="5" data-i18n="qd_4">Business · 5 nights</button>
+          </div>
+
+          <form class="search-bar" id="search-form" novalidate>
+            <div>
+            <div class="search-label-row">
+              <label for="s-city" data-i18n="lbl_city">Destination City</label>
+              <span class="country-flag" aria-label="Kazakhstan">🇰🇿</span>
+            </div>
+              <select id="s-city"></select>
+            </div>
+            <div>
+              <label for="s-in" data-i18n="lbl_in">Check-in</label>
+              <input type="date" id="s-in" required>
+            </div>
+            <div>
+              <label for="s-out" data-i18n="lbl_out">Check-out</label>
+              <input type="date" id="s-out" required>
+            </div>
+            <div>
+              <label for="s-tier" data-i18n="lbl_tier">Budget Category</label>
+              <select id="s-tier">
+                <option value="all" data-i18n="tier_all_opt">All categories ($35 – $450)</option>
+                <option value="budget" data-i18n="tier_budget_opt">Budget &amp; Value ($35 – $78)</option>
+                <option value="business" data-i18n="tier_bus_opt">Business 4★ ($106 – $145)</option>
+                <option value="luxury" data-i18n="tier_lux_opt">Luxury 5★ ($235 – $450)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn" data-i18n="btn_find">Find hotels</button>
+          </form>
+          <p id="search-error" class="small" style="color:#ffd8d8;margin:.45rem 0 0;font-weight:500" role="alert"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАТАЛОГ ОТЕЛЕЙ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" id="city-address-eyebrow">Almaty · All Districts</p>
+            <h2 id="rooms-heading">Hotels in Almaty</h2>
+          </div>
+          <p class="muted small" id="results-count" style="margin:0"></p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tier-pills" id="tier-pills">
+            <button type="button" class="tier-pill is-active" data-tier="all" data-i18n="pill_all">All Hotels</button>
+            <button type="button" class="tier-pill" data-tier="budget" data-i18n="pill_budget">Budget ($35–$78)</button>
+            <button type="button" class="tier-pill" data-tier="business" data-i18n="pill_bus">Business 4★ ($106–$145)</button>
+            <button type="button" class="tier-pill" data-tier="luxury" data-i18n="pill_lux">Luxury 5★ ($235–$450)</button>
+          </div>
+          <div class="sort-box">
+            <label for="s-sort" class="small muted" data-i18n="sort_lbl">Sort by:</label>
+            <select id="s-sort">
+              <option value="price-asc" data-i18n="sort_asc">Price: Low to High (Cheapest first)</option>
+              <option value="price-desc" data-i18n="sort_desc">Price: High to Low (Luxury first)</option>
+              <option value="rating-desc" data-i18n="sort_rating">Guest Rating (Highest first)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid--3" id="room-cards" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- БАННЕР -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="almaty-banner">
+          <div class="almaty-banner__content">
+            <p class="eyebrow" style="color:var(--accent)" data-i18n="banner_eyebrow">National Hospitality Network</p>
+            <h2 data-i18n="banner_title">One account, 15 cities, every budget</h2>
+            <p data-i18n="banner_desc">From a $35 smart capsule stay near the metro to a $450 penthouse overlooking the Tian-Shan peaks — book instantly with zero overbooking.</p>
+            <div class="almaty-stats">
+              <div><b data-i18n="stat_1_val">From $35</b><span data-i18n="stat_1_lbl">Smart Budget Stays</span></div>
+              <div><b data-i18n="stat_2_val">15 Cities</b><span data-i18n="stat_2_lbl">Across Kazakhstan</span></div>
+              <div><b data-i18n="stat_3_val">Up to $450</b><span data-i18n="stat_3_lbl">5★ Sky &amp; Spa Suites</span></div>
+            </div>
+          </div>
+          <div class="almaty-banner__img">
+            <img src="assets/almaty-lounge.jpg" alt="Grand Stay Hotel lounge in Almaty">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА 3 УНИКАЛЬНЫХ ФОТО -->
+  <div class="modal-backdrop" id="room-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <img class="modal-card__img" id="modal-img" src="" alt="">
+      <div class="modal-thumbs" id="modal-thumbs"></div>
+      <div class="modal-card__body">
+        <p class="eyebrow" id="modal-badge"></p>
+        <h2 id="modal-title" style="margin-bottom:.5rem"></h2>
+        <p class="muted" id="modal-desc"></p>
+        <div class="room-card__amenities" id="modal-amenities"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.3rem;gap:1rem;flex-wrap:wrap">
+          <button type="button" class="btn btn--ghost" id="modal-close" data-i18n="close_preview">Close preview</button>
+          <a class="btn btn--teal" id="modal-book-btn" href="booking.html" data-i18n="book_this">Book this hotel →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script src="js/data.js?v=20261124-map"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js?v=20261124-map"></script>
+  <script src="js/search.js?v=20261124-map"></script>
+</body>
+</html>

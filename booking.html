@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Stay Hotel — Book a Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FAF8F5;
+            --forest: #172B24;
+            --forest-light: #223D33;
+            --gold: #C79C3B;
+            --gold-hover: #B3892B;
+            --gold-soft: #F5EBD4;
+            --border: #DDD7CC;
+            --text-main: #1A1F1D;
+            --text-muted: #666B68;
+            --white: #FFFFFF;
+            --danger: #B91C1C;
+            --success: #15803D;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            background-color: var(--forest);
+            color: var(--white);
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, #D9B154, #B5892A);
+            color: var(--forest);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-title span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #DCE3DF;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 999px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a.active {
+            background-color: var(--gold);
+            color: var(--forest);
+            font-weight: 600;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: #CBD5D0;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lang-btn.active {
+            background-color: var(--gold);
+            color: var(--forest);
+        }
+
+        .auth-pill {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 7px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .auth-pill:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 42px 24px 70px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--gold-hover);
+            margin-bottom: 6px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 24px;
+        }
+
+        /* Stepper Pills */
+        .stepper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .step-pill {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .step-pill.active {
+            border: 1.8px solid var(--forest);
+            color: var(--text-main);
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(23, 43, 36, 0.06);
+        }
+
+        .step-pill.completed {
+            border-color: var(--gold);
+            color: var(--forest);
+        }
+
+        .step-num {
+            font-weight: 700;
+        }
+
+        /* Two-Column Workspace */
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1.45fr 0.85fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 22px;
+            color: var(--text-main);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 7px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .label-hint {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--gold-hover);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background-color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--text-main);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea {
+            height: 86px;
+            padding: 12px 14px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(23, 43, 36, 0.1);
+        }
+
+        /* Custom Combo-Box for City */
+        .combo-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .combo-wrapper input {
+            padding-right: 38px;
+        }
+
+        .combo-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .city-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-height: 230px;
+            overflow-y: auto;
+            z-index: 50;
+            display: none;
+        }
+
+        .city-dropdown-menu.open {
+            display: block;
+        }
+
+        .city-option {
+            padding: 9px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .city-option:hover {
+            background-color: var(--gold-soft);
+        }
+
+        .city-option small {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .field-subtext {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Checkboxes & Payment Options */
+        .checkbox-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            height: 46px;
+        }
+
+        .checkbox-card input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--forest);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .pay-option {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+
+        .pay-option.selected {
+            border-color: var(--forest);
+            background-color: #F4F7F5;
+        }
+
+        .pay-option-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .pay-option-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .badge-token {
+            font-family: monospace;
+            font-size: 11px;
+            background: var(--gold-soft);
+            color: #7A5812;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        /* Buttons */
+        .actions-row {
+            margin-top: 26px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .actions-row.between {
+            justify-content: space-between;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--text-main);
+            border: none;
+            border-radius: 11px;
+            padding: 13px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-hover);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: #F3EFEA;
+        }
+
+        /* Alerts */
+        .alert-box {
+            padding: 12px 16px;
+            border-radius: 11px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .alert-box.error {
+            display: block;
+            background-color: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: var(--danger);
+        }
+
+        .alert-box.warning {
+            display: block;
+            background-color: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+        }
+
+        /* Right Summary Panel */
+        .summary-panel {
+            padding-top: 4px;
+        }
+
+        .summary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 7px 0;
+            font-size: 14px;
+            gap: 16px;
+        }
+
+        .summary-label {
+            color: var(--text-muted);
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 14px 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .summary-note {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Success Receipt Card */
+        .receipt-card {
+            background: var(--white);
+            border: 1.5px solid #BBF7D0;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(21, 128, 61, 0.06);
+        }
+
+        .receipt-badge {
+            display: inline-block;
+            background: #DCFCE7;
+            color: var(--success);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+            .stepper {
+                grid-template-columns: 1fr;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                padding: 14px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="index.html" onclick="goHome(event)" class="brand">
+            <div class="brand-badge">GS</div>
+            <div class="brand-title">Grand <span>Stay</span> Hotel</div>
+        </a>
+
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="index.html" onclick="goHome(event)" data-i18n="nav_hotels">Hotels &amp; Cities</a>
+                <a href="booking.html" class="active" aria-current="page" data-i18n="nav_book">Book a room</a>
+                <a href="bookings.html" id="nav-my-bookings" data-i18n="nav_bookings">My bookings</a>
+                <a href="docs.html" onclick="goToPage(event, 'docs.html')" data-i18n="nav_docs">Project docs</a>
+                <a href="staff.html" id="nav-staff" hidden>Staff panel</a>
+            </nav>
+
+            <div class="lang-switch">
+                <button type="button" class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+                <button type="button" class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+                <button type="button" class="lang-btn" data-lang="kz" onclick="setLang('kz')">KZ</button>
+            </div>
+
+            <button type="button" class="auth-pill" id="auth-btn" onclick="handleAuthClick()">Sign in</button>
+        </div>
+    </header>
+
+    <!-- Main Booking Flow -->
+    <main class="container">
+        <div class="eyebrow" data-i18n="eyebrow">KAZAKHSTAN NETWORK RESERVATION</div>
+        <h1 class="page-title" data-i18n="page_title">Book your room</h1>
+
+        <!-- Step Indicators -->
+        <div class="stepper">
+            <button type="button" class="step-pill active" id="pill-1" onclick="goToStep(1)">
+                <span class="step-num">1</span> <span data-i18n="step1_pill">City, hotel &amp; dates</span>
+            </button>
+            <button type="button" class="step-pill" id="pill-2" onclick="goToStep(2)">
+                <span class="step-num">2</span> <span data-i18n="step2_pill">Your details</span>
+            </button>
+            <button type="button" class="step-pill" id="pill-3" onclick="goToStep(3)">
+                <span class="step-num">3</span> <span data-i18n="step3_pill">Payment</span>
+            </button>
+        </div>
+
+        <div id="auth-warning" class="alert-box warning hidden">
+            <span data-i18n="auth_warn_text">You are not signed in. To save your booking in PostgreSQL, please</span>
+            <a href="login.html" onclick="goToPage(event, 'login.html')" style="font-weight:700; color:inherit;" data-i18n="auth_warn_link">sign in</a>.
+        </div>
+
+        <div id="form-error" class="alert-box error"></div>
+
+        <div class="booking-layout">
+            <!-- Left Column: Steps -->
+            <div>
+                <!-- STEP 1: City, hotel & dates -->
+                <section id="step-1">
+                    <h2 class="section-heading" data-i18n="step1_title">1 · Destination city, hotel &amp; stay</h2>
+
+                    <div class="form-grid">
+                        <!-- City Input + Dropdown -->
+                        <div class="form-group">
+                            <label for="city-input">
+                                <span data-i18n="lbl_city">City (Kazakhstan)</span>
+                                <span class="label-hint" data-i18n="hint_city">Select or type city</span>
+                            </label>
+                            <div class="combo-wrapper">
+                                <input type="text" id="city-input" value="Almaty" autocomplete="off"
+                                       data-i18n-placeholder="city_placeholder"
+                                       placeholder="Select from list or type city...">
+                                <button type="button" class="combo-toggle" id="city-toggle-btn" title="Show cities">▼</button>
+                                <div class="city-dropdown-menu" id="city-dropdown"></div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel Property Dropdown -->
+                        <div class="form-group">
+                            <label for="hotel-select" data-i18n="lbl_hotel">Hotel Property</label>
+                            <select id="hotel-select"></select>
+                        </div>
+
+                        <!-- Check-in Date -->
+                        <div class="form-group">
+                            <label for="checkin-date" data-i18n="lbl_checkin">Check-in date</label>
+                            <input type="date" id="checkin-date">
+                        </div>
+
+                        <!-- Check-out Date -->
+                        <div class="form-group">
+                            <label for="checkout-date" data-i18n="lbl_checkout">Check-out date</label>
+                            <input type="date" id="checkout-date">
+                        </div>
+
+                        <!-- Room Category Dropdown -->
+                        <div class="form-group">
+                            <label for="room-category-select" data-i18n="lbl_room">Room category</label>
+                            <select id="room-category-select"></select>
+                        </div>
+
+                        <!-- Rate Plan Dropdown -->
+                        <div class="form-group">
+                            <label for="rate-plan-select" data-i18n="lbl_rate">Rate plan</label>
+                            <select id="rate-plan-select">
+                                <option value="room_only" data-i18n="opt_room_only">Flexible Room Only (Standard rate)</option>
+                                <option value="breakfast_spa" data-i18n="opt_breakfast_spa">Breakfast &amp; Spa Inclusive (+$12 / +$25 per night)</option>
+                            </select>
+                            <span class="field-subtext" id="rate-hint">Includes free cancellation until 24h before check-in.</span>
+                        </div>
+                    </div>
+
+                    <div class="actions-row">
+                        <button type="button" class="btn-primary" onclick="validateAndNextStep1()" data-i18n="btn_to_step2">
+                            Continue to guest details →
+                        </button>
+                    </div>
+                </section>
+
+                <!-- STEP 2: Guest Details -->
+                <section id="step-2" class="hidden">
+                    <h2 class="section-heading" data-i18n="step2_title">2 · Guest details &amp; preferences</h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="guest-name" data-i18n="lbl_fullname">Full Name</label>
+                            <input type="text" id="guest-name" placeholder="Sultan Abikhanov">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guest-email">Email</label>
+                            <input type="email" id="guest-email" placeholder="guest@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guest-phone" data-i18n="lbl_phone">Phone number</label>
+                            <input type="tel" id="guest-phone" placeholder="+7 705 688 64 77">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="lbl_room_pref">Room allocation preference</label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" id="quiet-room-check">
+                                <span data-i18n="chk_quiet">Quiet room (lower floor priority)</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="special-notes" data-i18n="lbl_notes">Special requests (optional)</label>
+                            <textarea id="special-notes" data-i18n-placeholder="notes_placeholder"
+                                      placeholder="Late check-in, airport transfer, extra pillows..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="actions-row between">
+                        <button type="button" class="btn-secondary" onclick="goToStep(1)" data-i18n="btn_back">← Back</button>
+                        <button type="button" class="btn-primary" onclick="validateAndNextStep2()" data-i18n="btn_to_step3">
+                            Continue to payment →
+                        </button>
+                    </div>
+                </section>
+
+                <!-- STEP 3: Payment -->
+                <section id="step-3" class="hidden">
+                    <h2 class="section-heading" data-i18n="step3_title">3 · Payment &amp; ACID confirmation</h2>
+
+                    <div class="payment-methods" id="payment-options">
+                        <div class="pay-option selected" data-token="tok_visa_8842_ok" onclick="selectPaymentToken(this)">
+                            <div>
+                                <div class="pay-option-title" data-i18n="pay1_title">Visa / Mastercard •••• 8842 (Instant Confirmation)</div>
+                                <div class="pay-option-sub" data-i18n="pay1_sub">Tokenized TLS 1.3 payment — creates CONFIRMED booking in PostgreSQL</div>
+                            </div>
+                            <span class="badge-token">tok_visa_8842_ok</span>
+                        </div>
+
+                        <div class="pay-option" data-token="tok_desk_9995_pending" onclick="selectPaymentToken(this)">
+                            <div>
+                                <div class="pay-option-title" data-i18n="pay2_title">Pay at Hotel Reception (PENDING Verification)</div>
+                                <div class="pay-option-sub" data-i18n="pay2_sub">Holds room as PENDING until Staff confirms at front desk</div>
+                            </div>
+                            <span class="badge-token">tok_desk_9995</span>
+                        </div>
+
+                        <div class="pay-option" data-token="tok_declined_0002" onclick="selectPaymentToken(this)">
+                            <div>
+                                <div class="pay-option-title" data-i18n="pay3_title">Test Declined Card (ACID Rollback Demo)</div>
+                                <div class="pay-option-sub" data-i18n="pay3_sub">Simulates bank rejection (HTTP 402) and automatic room release</div>
+                            </div>
+                            <span class="badge-token">tok_0002_fail</span>
+                        </div>
+                    </div>
+
+                    <div class="actions-row between">
+                        <button type="button" class="btn-secondary" onclick="goToStep(2)" data-i18n="btn_back">← Back</button>
+                        <button type="button" class="btn-primary" id="submit-booking-btn" onclick="submitBooking()" data-i18n="btn_confirm">
+                            Confirm &amp; Book Room
+                        </button>
+                    </div>
+                </section>
+
+                <!-- STEP 4: Booking Receipt -->
+                <section id="step-receipt" class="hidden">
+                    <div class="receipt-card">
+                        <div class="receipt-badge" id="receipt-status-badge">CONFIRMED · POSTGRESQL LOCKED</div>
+                        <h2 class="section-heading" style="margin-bottom: 10px;" data-i18n="receipt_title">Reservation Confirmed!</h2>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 18px;" data-i18n="receipt_sub">
+                            Your booking has been atomically committed to grandstay_db with idempotency protection.
+                        </p>
+                        <div id="receipt-details" style="font-size: 14px; line-height: 1.9; margin-bottom: 22px;"></div>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <a href="bookings.html" class="btn-primary" style="text-decoration: none;" data-i18n="btn_view_bookings">View My Bookings</a>
+                            <button type="button" class="btn-secondary" onclick="resetForNewBooking()" data-i18n="btn_book_another">Book Another Room</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Live Summary -->
+            <aside class="summary-panel">
+                <h3 class="summary-title" data-i18n="summary_title">Your booking</h3>
+
+                <div class="summary-row">
+                    <span class="summary-label" data-i18n="sum_city">City</span>
+                    <span class="summary-value" id="sum-city">Almaty</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label" data-i18n="sum_hotel">Hotel</span>
+                    <span class="summary-value" id="sum-hotel">-</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label" data-i18n="sum_room">Room</span>
+                    <span class="summary-value" id="sum-room">-</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label" data-i18n="sum_rate">Rate</span>
+                    <span class="summary-value" id="sum-rate">Room Only</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label" data-i18n="sum_checkin">Check-in</span>
+                    <span class="summary-value" id="sum-checkin">-</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label" data-i18n="sum_checkout">Check-out</span>
+                    <span class="summary-value" id="sum-checkout">-</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label" data-i18n="sum_nights">Nights</span>
+                    <span class="summary-value" id="sum-nights">-</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label" data-i18n="sum_nightly">Nightly price</span>
+                    <span class="summary-value" id="sum-nightly">-</span>
+                </div>
+
+                <hr class="summary-divider">
+
+                <div class="summary-total">
+                    <span data-i18n="sum_total">Estimated total</span>
+                    <span id="sum-total">-</span>
+                </div>
+                <p class="summary-note" data-i18n="sum_note">The final price is calculated and locked by PostgreSQL.</p>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8000";
+
+        const KAZAKHSTAN_CITIES = [
+            "Almaty", "Astana", "Shymkent", "Karaganda", "Aktobe",
+            "Atyrau", "Aktau", "Pavlodar", "Oskemen", "Semey",
+            "Kostanay", "Kyzylorda", "Taraz", "Oral", "Turkestan"
+        ];
+
+        const HOTEL_PROPERTIES = [
+            { name: "AQ miniSUITES & Capsule Spa", rate: 35.0 },
+            { name: "ibis City Center Express", rate: 54.0 },
+            { name: "Hotel Kazakhstan Landmark", rate: 78.0 },
+            { name: "Resident Boutique Hotel", rate: 106.0 },
+            { name: "Novotel City Center & Spa", rate: 145.0 },
+            { name: "Swissôtel Wellness Resort Alatau", rate: 235.0 },
+            { name: "Rixos Grand Palace & Spa", rate: 310.0 },
+            { name: "The Ritz-Carlton Sky Tower", rate: 450.0 }
+        ];
+
+        let roomCategories = [
+            { room_type_id: 1, type_name: "Standard", price_per_night: 90.0, available_rooms: 4 },
+            { room_type_id: 2, type_name: "Deluxe", price_per_night: 150.0, available_rooms: 3 },
+            { room_type_id: 3, type_name: "Executive Suite", price_per_night: 250.0, available_rooms: 3 }
+        ];
+
+        let currentStep = 1;
+        let currentLang = "en";
+        let selectedPaymentToken = "tok_visa_8842_ok";
+
+        function generateIdempotencyKey() {
+            return "bk-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+        }
+
+        let idempotencyKey = generateIdempotencyKey();
+
+        /* Универсальная навигация (работает и через FastAPI '/', и через file:// 'index.html') */
+        function goHome(event, hash = "") {
+            if (event) event.preventDefault();
+            if (window.location.protocol === "file:") {
+                window.location.href = "index.html" + hash;
+            } else {
+                window.location.href = "/" + hash;
+            }
+        }
+
+        function goToPage(event, pageName) {
+            if (event) event.preventDefault();
+            if (window.location.protocol === "file:") {
+                window.location.href = pageName;
+            } else {
+                window.location.href = "/" + pageName.replace(/^\//, "");
+            }
+        }
+
+        const I18N = {
+            en: {
+                nav_hotels: "Hotels & Cities",
+                nav_book: "Book a room",
+                nav_bookings: "My bookings",
+                nav_docs: "Project docs",
+                eyebrow: "KAZAKHSTAN NETWORK RESERVATION",
+                page_title: "Book your room",
+                step1_pill: "City, hotel & dates",
+                step2_pill: "Your details",
+                step3_pill: "Payment",
+                auth_warn_text: "You are not signed in. To save your booking in PostgreSQL, please",
+                auth_warn_link: "sign in",
+                step1_title: "1 · Destination city, hotel & stay",
+                lbl_city: "City (Kazakhstan)",
+                hint_city: "Select or type city",
+                city_placeholder: "Select from list or type city...",
+                custom_city_prefix: "+ Use city:",
+                custom_city_badge: "Custom",
+                lbl_hotel: "Hotel Property",
+                lbl_checkin: "Check-in date",
+                lbl_checkout: "Check-out date",
+                lbl_room: "Room category",
+                lbl_rate: "Rate plan",
+                opt_room_only: "Flexible Room Only (Standard rate)",
+                opt_breakfast_spa: "Breakfast & Spa Inclusive (+$12 / +$25 per night)",
+                hint_rate_room: "Includes free cancellation until 24h before check-in.",
+                hint_rate_spa: "Includes daily buffet breakfast, spa access & free 24h cancellation.",
+                btn_to_step2: "Continue to guest details →",
+                step2_title: "2 · Guest details & preferences",
+                lbl_fullname: "Full Name",
+                lbl_phone: "Phone number",
+                lbl_room_pref: "Room allocation preference",
+                chk_quiet: "Quiet room (lower floor priority)",
+                lbl_notes: "Special requests (optional)",
+                notes_placeholder: "Late check-in, airport transfer, extra pillows...",
+                btn_back: "← Back",
+                btn_to_step3: "Continue to payment →",
+                step3_title: "3 · Payment & ACID confirmation",
+                pay1_title: "Visa / Mastercard •••• 8842 (Instant Confirmation)",
+                pay1_sub: "Tokenized TLS 1.3 payment — creates CONFIRMED booking in PostgreSQL",
+                pay2_title: "Pay at Hotel Reception (PENDING Verification)",
+                pay2_sub: "Holds room as PENDING until Staff confirms at front desk",
+                pay3_title: "Test Declined Card (ACID Rollback Demo)",
+                pay3_sub: "Simulates bank rejection (HTTP 402) and automatic room release",
+                btn_confirm: "Confirm & Book Room",
+                btn_processing: "Processing ACID Transaction...",
+                receipt_title: "Reservation Confirmed!",
+                receipt_sub: "Your booking has been atomically committed to grandstay_db with idempotency protection.",
+                btn_view_bookings: "View My Bookings",
+                btn_book_another: "Book Another Room",
+                summary_title: "Your booking",
+                sum_city: "City",
+                sum_hotel: "Hotel",
+                sum_room: "Room",
+                sum_rate: "Rate",
+                sum_rate_room: "Room Only",
+                sum_rate_spa: "Breakfast & Spa",
+                sum_checkin: "Check-in",
+                sum_checkout: "Check-out",
+                sum_nights: "Nights",
+                sum_nightly: "Nightly price",
+                sum_total: "Estimated total",
+                sum_note: "The final price is calculated and locked by PostgreSQL.",
+                err_city: "Please select a city from the list or enter a city name.",
+                err_dates: "Check-out date must be after check-in date.",
+                err_guest: "Please enter guest name and email to continue.",
+                err_auth: "Please sign in first (click Sign in in the top right) to save your booking."
+            },
+            ru: {
+                nav_hotels: "Отели и города",
+                nav_book: "Забронировать",
+                nav_bookings: "Мои брони",
+                nav_docs: "Документация",
+                eyebrow: "СЕТЬ ОТЕЛЕЙ КАЗАХСТАНА",
+                page_title: "Бронирование номера",
+                step1_pill: "Город, отель и даты",
+                step2_pill: "Данные гостя",
+                step3_pill: "Оплата",
+                auth_warn_text: "Вы не вошли в аккаунт. Чтобы сохранить бронь в PostgreSQL, пожалуйста,",
+                auth_warn_link: "войдите в систему",
+                step1_title: "1 · Город назначения, отель и даты",
+                lbl_city: "Город (Казахстан)",
+                hint_city: "Список или свой ввод",
+                city_placeholder: "Выберите из списка или введите город...",
+                custom_city_prefix: "+ Использовать город:",
+                custom_city_badge: "Свой ввод",
+                lbl_hotel: "Отель сети",
+                lbl_checkin: "Дата заезда",
+                lbl_checkout: "Дата выезда",
+                lbl_room: "Категория номера",
+                lbl_rate: "Тарифный план",
+                opt_room_only: "Гибкий тариф без питания (Стандарт)",
+                opt_breakfast_spa: "Завтрак и Спа включены (+$12 / +$25 за ночь)",
+                hint_rate_room: "Включает бесплатную отмену за 24 часа до заезда.",
+                hint_rate_spa: "Включает завтрак «шведский стол», спа-доступ и бесплатную отмену за 24ч.",
+                btn_to_step2: "Перейти к данным гостя →",
+                step2_title: "2 · Данные гостя и пожелания",
+                lbl_fullname: "Имя и фамилия",
+                lbl_phone: "Номер телефона",
+                lbl_room_pref: "Предпочтение по размещению",
+                chk_quiet: "Тихий номер (приоритет нижних этажей)",
+                lbl_notes: "Особые пожелания (необязательно)",
+                notes_placeholder: "Поздний заезд, трансфер из аэропорта, доп. подушки...",
+                btn_back: "← Назад",
+                btn_to_step3: "Перейти к оплате →",
+                step3_title: "3 · Оплата и подтверждение ACID",
+                pay1_title: "Visa / Mastercard •••• 8842 (Мгновенное подтверждение)",
+                pay1_sub: "Токенизированный платёж TLS 1.3 — создаёт бронь CONFIRMED в PostgreSQL",
+                pay2_title: "Оплата на ресепшене (Проверка PENDING)",
+                pay2_sub: "Удерживает номер в статусе PENDING до подтверждения администратором",
+                pay3_title: "Тест отклонённой карты (Демо ACID Rollback)",
+                pay3_sub: "Имитирует отказ банка (HTTP 402) и автоматический откат брони",
+                btn_confirm: "Оплатить и забронировать",
+                btn_processing: "Выполнение ACID-транзакции...",
+                receipt_title: "Бронирование подтверждено!",
+                receipt_sub: "Ваша бронь атомарно зафиксирована в grandstay_db с защитой идемпотентности.",
+                btn_view_bookings: "Мои бронирования",
+                btn_book_another: "Забронировать ещё номер",
+                summary_title: "Ваше бронирование",
+                sum_city: "Город",
+                sum_hotel: "Отель",
+                sum_room: "Номер",
+                sum_rate: "Тариф",
+                sum_rate_room: "Только номер",
+                sum_rate_spa: "Завтрак и Спа",
+                sum_checkin: "Заезд",
+                sum_checkout: "Выезд",
+                sum_nights: "Ночей",
+                sum_nightly: "Цена за ночь",
+                sum_total: "Итоговая сумма",
+                sum_note: "Финальная цена рассчитывается и фиксируется в PostgreSQL.",
+                err_city: "Пожалуйста, выберите город из списка или введите название города.",
+                err_dates: "Дата выезда (Check-out) должна быть позже даты заезда (Check-in).",
+                err_guest: "Укажите имя и email гостя для оформления брони.",
+                err_auth: "Сначала войдите в аккаунт (нажмите Sign in в правом верхнем углу), чтобы сохранить бронь."
+            },
+            kz: {
+                nav_hotels: "Қонақүйлер мен қалалар",
+                nav_book: "Бөлме брондау",
+                nav_bookings: "Менің брондарым",
+                nav_docs: "Құжаттама",
+                eyebrow: "ҚАЗАҚСТАН ЖЕЛІЛІК БРОНДАУ ЖҮЙЕСІ",
+                page_title: "Бөлме брондау",
+                step1_pill: "Қала, қонақүй және күндер",
+                step2_pill: "Қонақ деректері",
+                step3_pill: "Төлем",
+                auth_warn_text: "Сіз аккаунтқа кірмегенсіз. Броньды PostgreSQL-де сақтау үшін",
+                auth_warn_link: "жүйеге кіріңіз",
+                step1_title: "1 · Баратын қала, қонақүй және күндер",
+                lbl_city: "Қала (Қазақстан)",
+                hint_city: "Тізім немесе қолмен енгізу",
+                city_placeholder: "Тізімнен таңдаңыз немесе қаланы енгізіңіз...",
+                custom_city_prefix: "+ Қаланы қолдану:",
+                custom_city_badge: "Қолмен енгізу",
+                lbl_hotel: "Қонақүй",
+                lbl_checkin: "Кіру күні",
+                lbl_checkout: "Шығу күні",
+                lbl_room: "Бөлме санаты",
+                lbl_rate: "Тариф жоспары",
+                opt_room_only: "Икемді тариф (Тек бөлме)",
+                opt_breakfast_spa: "Таңғы ас және Спа (+$12 / +$25 түнге)",
+                hint_rate_room: "Кіруге 24 сағат қалғанда тегін бас тарту кіреді.",
+                hint_rate_spa: "Таңғы ас, спа және 24 сағат бұрын тегін бас тарту кіреді.",
+                btn_to_step2: "Қонақ деректеріне өту →",
+                step2_title: "2 · Қонақ деректері мен тілектер",
+                lbl_fullname: "Аты-жөні",
+                lbl_phone: "Телефон нөмірі",
+                lbl_room_pref: "Орналастыру таңдауы",
+                chk_quiet: "Тыныш бөлме (төменгі қабат)",
+                lbl_notes: "Арнайы тілектер (міндетті емес)",
+                notes_placeholder: "Кеш кіру, әуежайдан трансфер, қосымша жастықтар...",
+                btn_back: "← Артқа",
+                btn_to_step3: "Төлемге өту →",
+                step3_title: "3 · Төлем және ACID растау",
+                pay1_title: "Visa / Mastercard •••• 8842 (Лезде растау)",
+                pay1_sub: "TLS 1.3 төлемі — PostgreSQL-де CONFIRMED бронь жасайды",
+                pay2_title: "Қонақүйде төлеу (PENDING тексеру)",
+                pay2_sub: "Әкімші растағанға дейін бөлмені PENDING күйінде ұстайды",
+                pay3_title: "Қабылданбаған карта тесті (ACID Rollback демо)",
+                pay3_sub: "Банк бас тартуын (HTTP 402) және бөлмені босатуды көрсетеді",
+                btn_confirm: "Растау және брондау",
+                btn_processing: "ACID транзакциясы орындалуда...",
+                receipt_title: "Брондау расталды!",
+                receipt_sub: "Сіздің броныңыз grandstay_db дерекқорында сәтті сақталды.",
+                btn_view_bookings: "Менің брондарым",
+                btn_book_another: "Тағы бөлме брондау",
+                summary_title: "Сіздің броныңыз",
+                sum_city: "Қала",
+                sum_hotel: "Қонақүй",
+                sum_room: "Бөлме",
+                sum_rate: "Тариф",
+                sum_rate_room: "Тек бөлме",
+                sum_rate_spa: "Таңғы ас және Спа",
+                sum_checkin: "Кіру",
+                sum_checkout: "Шығу",
+                sum_nights: "Түн саны",
+                sum_nightly: "Түнгі баға",
+                sum_total: "Жалпы сома",
+                sum_note: "Соңғы баға PostgreSQL дерекқорында бекітіледі.",
+                err_city: "Тізімнен қаланы таңдаңыз немесе қала атауын енгізіңіз.",
+                err_dates: "Шығу күні кіру күнінен кейін болуы керек.",
+                err_guest: "Брондауды жалғастыру үшін қонақтың аты мен email-ін енгізіңіз.",
+                err_auth: "Броньды сақтау үшін алдымен аккаунтқа кіріңіз (жоғарғы оң жақтағы Sign in)."
+            }
+        };
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+        }
+
+        function formatLocalDate(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dateObj.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function addDays(dateStr, days) {
+            const [y, m, d] = dateStr.split("-").map(Number);
+            const dt = new Date(y, m - 1, d + days);
+            return formatLocalDate(dt);
+        }
+
+        const AUTH_KEYS = ["access_token", "token", "gs_token", "grandstay_token", "auth_token"];
+
+        function getStoredAuth() {
+            for (const key of AUTH_KEYS) {
+                const val = localStorage.getItem(key);
+                if (val && val.startsWith("eyJ")) {
+                    return { token: val, user: parseJwt(val) };
+                }
+            }
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                const v = localStorage.getItem(k);
+                if (v && v.startsWith("eyJ")) {
+                    return { token: v, user: parseJwt(v) };
+                }
+                if (v && v.includes("access_token")) {
+                    try {
+                        const obj = JSON.parse(v);
+                        if (obj.access_token) {
+                            return { token: obj.access_token, user: obj.user || parseJwt(obj.access_token) };
+                        }
+                    } catch (_) {}
+                }
+            }
+            return { token: null, user: null };
+        }
+
+        function parseJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                return JSON.parse(decodeURIComponent(escape(window.atob(base64))));
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function handleAuthClick() {
+            const auth = getStoredAuth();
+            if (auth.token) {
+                localStorage.removeItem("grandstay_jwt");
+                localStorage.removeItem("grandstay_user");
+                AUTH_KEYS.forEach(k => localStorage.removeItem(k));
+                for (let i = localStorage.length - 1; i >= 0; i--) {
+                    const k = localStorage.key(i);
+                    const v = localStorage.getItem(k);
+                    if (v && (v.startsWith("eyJ") || v.includes("access_token"))) {
+                        localStorage.removeItem(k);
+                    }
+                }
+            }
+            goToPage(null, "login.html");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const auth = getStoredAuth();
+            const authBtn = document.getElementById("auth-btn");
+            if (auth.token && auth.user) {
+                const displayName = (auth.user.name || auth.user.first_name || "Guest").split(" ")[0];
+                authBtn.textContent = `Logout · ${displayName}`;
+                document.getElementById("guest-name").value = auth.user.name || "";
+                document.getElementById("guest-email").value = auth.user.email || "";
+                if (auth.user.role === "staff") {
+                    document.getElementById("nav-staff").hidden = false;
+                }
+            } else {
+                authBtn.textContent = "Sign in";
+                document.getElementById("auth-warning").classList.remove("hidden");
+            }
+
+            const now = new Date();
+            const todayStr = formatLocalDate(now);
+            const tomorrowStr = addDays(todayStr, 1);
+            const checkoutDefStr = addDays(todayStr, 3);
+
+            const checkinEl = document.getElementById("checkin-date");
+            const checkoutEl = document.getElementById("checkout-date");
+
+            checkinEl.min = todayStr;
+            checkinEl.value = tomorrowStr;
+            checkoutEl.min = addDays(tomorrowStr, 1);
+            checkoutEl.value = checkoutDefStr;
+
+            const query = new URLSearchParams(window.location.search);
+            const requestedCity = (query.get("city") || "").trim();
+            const requestedCheckin = query.get("checkin") || query.get("in");
+            const requestedCheckout = query.get("checkout") || query.get("out");
+            const requestedType = query.get("type");
+            const requestedTariff = query.get("tariff");
+
+            if (requestedCity) {
+                document.getElementById("city-input").value = requestedCity;
+            }
+            if (requestedCheckin && requestedCheckin >= todayStr) {
+                checkinEl.value = requestedCheckin;
+                checkoutEl.min = addDays(requestedCheckin, 1);
+            }
+            if (requestedCheckout && requestedCheckout > checkinEl.value) {
+                checkoutEl.value = requestedCheckout;
+            }
+
+            populateHotels();
+            const requestedHotel = query.get("hotel");
+            const hotelAliases = {
+                "Swissôtel Wellness & Thermal Resort": "Swissôtel Wellness Resort Alatau"
+            };
+            const selectedHotel = hotelAliases[requestedHotel] || requestedHotel;
+            if (selectedHotel && HOTEL_PROPERTIES.some(hotel => hotel.name === selectedHotel)) {
+                document.getElementById("hotel-select").value = selectedHotel;
+            }
+            populateRoomCategories();
+            if (requestedType && roomCategories.some(room => String(room.room_type_id) === requestedType)) {
+                document.getElementById("room-category-select").value = requestedType;
+            }
+            if (requestedTariff === "room_only" || requestedTariff === "breakfast_spa") {
+                document.getElementById("rate-plan-select").value = requestedTariff;
+            }
+            setupCityCombo();
+            bindListeners();
+            fetchRoomAvailability();
+            updateSummary();
+            const savedLang = localStorage.getItem("gs_lang");
+            if (I18N[savedLang]) setLang(savedLang);
+        });
+
+        function setupCityCombo() {
+            const input = document.getElementById("city-input");
+            const dropdown = document.getElementById("city-dropdown");
+            const toggleBtn = document.getElementById("city-toggle-btn");
+
+            function renderCityList(filterText = "") {
+                const query = filterText.trim().toLowerCase();
+                const matches = KAZAKHSTAN_CITIES.filter(c => c.toLowerCase().includes(query));
+
+                let html = matches.map(city => `
+                    <div class="city-option" data-city="${city}">
+                        <span>${city}</span>
+                        <small>Kazakhstan</small>
+                    </div>
+                `).join("");
+
+                if (filterText.trim() && !KAZAKHSTAN_CITIES.some(c => c.toLowerCase() === query)) {
+                    const cleanCustom = filterText.trim();
+                    html = `
+                        <div class="city-option" data-city="${cleanCustom.replace(/"/g, '&quot;')}">
+                            <span>${t("custom_city_prefix")} <strong>${cleanCustom}</strong></span>
+                            <small>${t("custom_city_badge")}</small>
+                        </div>
+                    ` + html;
+                }
+
+                dropdown.innerHTML = html;
+                dropdown.querySelectorAll(".city-option").forEach(item => {
+                    item.addEventListener("mousedown", (e) => {
+                        e.preventDefault();
+                        input.value = item.dataset.city;
+                        dropdown.classList.remove("open");
+                        updateSummary();
+                        fetchRoomAvailability();
+                    });
+                });
+            }
+
+            input.addEventListener("focus", () => {
+                renderCityList("");
+                dropdown.classList.add("open");
+            });
+
+            input.addEventListener("input", () => {
+                renderCityList(input.value);
+                dropdown.classList.add("open");
+                updateSummary();
+            });
+
+            toggleBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (dropdown.classList.contains("open")) {
+                    dropdown.classList.remove("open");
+                } else {
+                    renderCityList("");
+                    dropdown.classList.add("open");
+                    input.focus();
+                }
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!e.target.closest(".combo-wrapper")) {
+                    dropdown.classList.remove("open");
+                }
+            });
+        }
+
+        function populateHotels() {
+            const hotelSelect = document.getElementById("hotel-select");
+            hotelSelect.innerHTML = HOTEL_PROPERTIES.map((h, idx) => `
+                <option value="${h.name}" ${idx === 3 ? "selected" : ""}>
+                    ${h.name} ($${h.rate}/night)
+                </option>
+            `).join("");
+        }
+
+        function populateRoomCategories() {
+            const roomSelect = document.getElementById("room-category-select");
+            const prevVal = roomSelect.value;
+            roomSelect.innerHTML = roomCategories.map(r => `
+                <option value="${r.room_type_id}">
+                    ${r.type_name} (${r.available_rooms} available)
+                </option>
+            `).join("");
+            if (prevVal) roomSelect.value = prevVal;
+        }
+
+        async function fetchRoomAvailability() {
+            const city = document.getElementById("city-input").value.trim() || "Almaty";
+            const checkIn = document.getElementById("checkin-date").value;
+            const checkOut = document.getElementById("checkout-date").value;
+
+            try {
+                const params = new URLSearchParams({ city });
+                if (checkIn && checkOut && checkOut > checkIn) {
+                    params.append("check_in", checkIn);
+                    params.append("check_out", checkOut);
+                }
+                const res = await fetch(`${API_BASE}/api/room-types?${params.toString()}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length > 0) {
+                        roomCategories = data;
+                        populateRoomCategories();
+                        updateSummary();
+                    }
+                }
+            } catch (_) {
+                // Keep fallback local room categories when backend is offline
+            }
+        }
+
+        function bindListeners() {
+            ["hotel-select", "room-category-select", "rate-plan-select"].forEach(id => {
+                document.getElementById(id).addEventListener("change", updateSummary);
+            });
+
+            const checkinEl = document.getElementById("checkin-date");
+            const checkoutEl = document.getElementById("checkout-date");
+
+            checkinEl.addEventListener("change", () => {
+                if (checkinEl.value) {
+                    const minOut = addDays(checkinEl.value, 1);
+                    checkoutEl.min = minOut;
+                    if (!checkoutEl.value || checkoutEl.value <= checkinEl.value) {
+                        checkoutEl.value = minOut;
+                    }
+                }
+                updateSummary();
+                fetchRoomAvailability();
+            });
+
+            checkoutEl.addEventListener("change", () => {
+                updateSummary();
+                fetchRoomAvailability();
+            });
+        }
+
+        function calculatePricing() {
+            const city = document.getElementById("city-input").value.trim() || "Almaty";
+            const hotelName = document.getElementById("hotel-select").value;
+            const hotelObj = HOTEL_PROPERTIES.find(h => h.name === hotelName) || HOTEL_PROPERTIES[0];
+            const roomTypeId = parseInt(document.getElementById("room-category-select").value, 10) || 1;
+            const roomObj = roomCategories.find(r => r.room_type_id === roomTypeId) || roomCategories[0];
+            const ratePlan = document.getElementById("rate-plan-select").value;
+            const checkIn = document.getElementById("checkin-date").value;
+            const checkOut = document.getElementById("checkout-date").value;
+
+            let nightly = hotelObj ? hotelObj.rate : Number(roomObj.price_per_night);
+            if (ratePlan === "breakfast_spa") {
+                nightly += nightly <= 80.0 ? 12.0 : 25.0;
+            }
+
+            let nights = 0;
+            if (checkIn && checkOut) {
+                const diff = Math.round((new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24));
+                if (diff > 0) nights = diff;
+            }
+
+            return {
+                city,
+                hotelName,
+                roomTypeId,
+                roomName: roomObj ? roomObj.type_name : "Standard",
+                ratePlan,
+                checkIn,
+                checkOut,
+                nights,
+                nightly,
+                total: nights > 0 ? nightly * nights : 0
+            };
+        }
+
+        function updateSummary() {
+            const p = calculatePricing();
+            document.getElementById("sum-city").textContent = p.city;
+            document.getElementById("sum-hotel").textContent = p.hotelName || "-";
+            document.getElementById("sum-room").textContent = p.roomName || "-";
+            document.getElementById("sum-rate").textContent = p.ratePlan === "breakfast_spa" ? t("sum_rate_spa") : t("sum_rate_room");
+            document.getElementById("sum-checkin").textContent = p.checkIn || "-";
+            document.getElementById("sum-checkout").textContent = p.checkOut || "-";
+            document.getElementById("sum-nights").textContent = p.nights > 0 ? `${p.nights}` : "-";
+            document.getElementById("sum-nightly").textContent = `$${p.nightly.toFixed(2)}`;
+            document.getElementById("sum-total").textContent = p.nights > 0 ? `$${p.total.toFixed(2)}` : "-";
+
+            document.getElementById("rate-hint").textContent = p.ratePlan === "breakfast_spa"
+                ? t("hint_rate_spa")
+                : t("hint_rate_room");
+        }
+
+        function showError(msg) {
+            const box = document.getElementById("form-error");
+            if (!msg) {
+                box.classList.remove("error");
+                box.style.display = "none";
+                box.textContent = "";
+            } else {
+                box.textContent = msg;
+                box.classList.add("error");
+                box.style.display = "block";
+            }
+        }
+
+        function goToStep(step) {
+            showError("");
+
+            if (!document.getElementById("step-receipt").classList.contains("hidden")) {
+                idempotencyKey = generateIdempotencyKey();
+            }
+
+            if (step === 2 && !validateStep1(false)) return;
+            if (step === 3 && (!validateStep1(false) || !validateStep2(false))) return;
+
+            currentStep = step;
+            ["step-1", "step-2", "step-3", "step-receipt"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+            document.getElementById(`step-${step}`).classList.remove("hidden");
+
+            [1, 2, 3].forEach(idx => {
+                const pill = document.getElementById(`pill-${idx}`);
+                pill.classList.remove("active", "completed");
+                if (idx === step) pill.classList.add("active");
+                else if (idx < step) pill.classList.add("completed");
+            });
+        }
+
+        function validateStep1(showAlerts = true) {
+            const p = calculatePricing();
+            if (!document.getElementById("city-input").value.trim()) {
+                if (showAlerts) showError(t("err_city"));
+                return false;
+            }
+            if (!p.checkIn || !p.checkOut || p.nights <= 0) {
+                if (showAlerts) showError(t("err_dates"));
+                return false;
+            }
+            return true;
+        }
+
+        function validateStep2(showAlerts = true) {
+            const name = document.getElementById("guest-name").value.trim();
+            const email = document.getElementById("guest-email").value.trim();
+            if (!name || !email) {
+                if (showAlerts) showError(t("err_guest"));
+                return false;
+            }
+            return true;
+        }
+
+        function validateAndNextStep1() {
+            if (validateStep1(true)) goToStep(2);
+        }
+
+        function validateAndNextStep2() {
+            if (validateStep2(true)) goToStep(3);
+        }
+
+        function selectPaymentToken(el) {
+            document.querySelectorAll(".pay-option").forEach(opt => opt.classList.remove("selected"));
+            el.classList.add("selected");
+            selectedPaymentToken = el.dataset.token;
+        }
+
+        async function submitBooking() {
+            showError("");
+            const auth = getStoredAuth();
+            if (!auth.token) {
+                showError(t("err_auth"));
+                return;
+            }
+
+            const p = calculatePricing();
+            const quiet = document.getElementById("quiet-room-check").checked;
+            const extraNotes = document.getElementById("special-notes").value.trim();
+
+            let specialTags = `[${p.hotelName}]`;
+            if (p.ratePlan === "breakfast_spa") specialTags += " [Breakfast & Spa]";
+            if (quiet) specialTags += " [Quiet room]";
+            if (extraNotes) specialTags += ` ${extraNotes}`;
+
+            const btn = document.getElementById("submit-booking-btn");
+            btn.disabled = true;
+            btn.textContent = t("btn_processing");
+
+            try {
+                const res = await fetch(`${API_BASE}/api/bookings`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${auth.token}`
+                    },
+                    body: JSON.stringify({
+                        city: p.city,
+                        room_type_id: p.roomTypeId,
+                        check_in_date: p.checkIn,
+                        check_out_date: p.checkOut,
+                        special_requests: specialTags,
+                        payment_token: selectedPaymentToken,
+                        idempotency_key: idempotencyKey
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    const errText = Array.isArray(data.detail)
+                        ? data.detail.map(d => d.msg).join("; ")
+                        : (data.detail || "Booking creation failed");
+                    throw new Error(errText);
+                }
+
+                const booking = data.booking || data;
+                ["step-1", "step-2", "step-3"].forEach(id => document.getElementById(id).classList.add("hidden"));
+                document.getElementById("step-receipt").classList.remove("hidden");
+
+                document.getElementById("receipt-status-badge").textContent = `${booking.status || "CONFIRMED"} · ROOM #${booking.room_number || "ASSIGNED"}`;
+                document.getElementById("receipt-details").innerHTML = `
+                    <div><strong>Booking ID:</strong> #${booking.booking_id}</div>
+                    <div><strong>Destination City:</strong> ${booking.city || p.city}</div>
+                    <div><strong>Hotel Property:</strong> ${p.hotelName}</div>
+                    <div><strong>Assigned Room:</strong> #${booking.room_number || "101"} (${p.roomName})</div>
+                    <div><strong>Stay Dates:</strong> ${p.checkIn} → ${p.checkOut} (${p.nights} nights)</div>
+                    <div><strong>Locked Total Price:</strong> $${Number(booking.total_price || p.total).toFixed(2)}</div>
+                `;
+
+                idempotencyKey = generateIdempotencyKey();
+            } catch (err) {
+                showError(err.message);
+                idempotencyKey = generateIdempotencyKey();
+            } finally {
+                btn.disabled = false;
+                btn.textContent = t("btn_confirm");
+            }
+        }
+
+        function resetForNewBooking() {
+            idempotencyKey = generateIdempotencyKey();
+            goToStep(1);
+        }
+
+        function setLang(lang) {
+            currentLang = I18N[lang] ? lang : "en";
+            localStorage.setItem("gs_lang", currentLang);
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll(".lang-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.lang === currentLang);
+            });
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (I18N[currentLang][key]) {
+                    el.textContent = I18N[currentLang][key];
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (I18N[currentLang][key]) {
+                    el.setAttribute("placeholder", I18N[currentLang][key]);
+                }
+            });
+
+            updateSummary();
+        }
+    </script>
+</body>
+</html>

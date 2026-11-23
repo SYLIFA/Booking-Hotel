@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Control Panel – Grand Stay Kazakhstan</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem">
+        <div>
+          <p class="eyebrow">Operations, Subscriptions &amp; User Control</p>
+          <h1 style="margin:0">Site Management Console</h1>
+        </div>
+        <div class="tier-pills" id="admin-tabs">
+          <button type="button" class="tier-pill is-active" data-admin-tab="bookings">1 · Bookings &amp; Rooms</button>
+          <button type="button" class="tier-pill" data-admin-tab="subscriptions">2 · Subscriptions &amp; Club</button>
+          <button type="button" class="tier-pill" data-admin-tab="users">3 · Users &amp; Registration</button>
+        </div>
+      </div>
+
+      <!-- Сводные KPI в 4 колонки в ряд -->
+      <div id="kpi" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1.75rem"></div>
+
+      <!-- ВКЛАДКА 1: БРОНИРОВАНИЯ И НОМЕРА -->
+      <div id="tab-bookings" class="admin-tab-panel">
+        <div class="panel" style="margin-bottom:2rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
+            <h2 style="margin:0">Active Reservations (15 Cities)</h2>
+            <div style="display:flex;gap:.5rem">
+              <button class="btn btn--sm btn--ghost" id="btn-sync">Run Booking.com Sync</button>
+              <button class="btn btn--sm btn--ghost" id="btn-refresh">Refresh</button>
+            </div>
+          </div>
+          <div id="bookings-table"></div>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 2: УПРАВЛЕНИЕ ПОДПИСКАМИ И ТАРИФАМИ КЛУБА -->
+      <div id="tab-subscriptions" class="admin-tab-panel" hidden>
+        <div class="grid grid--2" style="grid-template-columns: 1.55fr 1fr; align-items: start; gap: 1.5rem; margin-bottom: 2rem;">
+          <div class="panel">
+            <h2 style="margin-top:0;margin-bottom:.35rem">Grand Stay Club Subscriptions</h2>
+            <p class="muted small" style="margin-bottom:1rem">Manage active membership tiers, promo newsletter access, and billing renewals.</p>
+            <div id="subs-table"></div>
+          </div>
+          <div class="panel">
+            <h2 style="margin-top:0;margin-bottom:.75rem">Add / Assign Subscription</h2>
+            <form id="sub-add-form">
+              <div class="field"><label for="sub-email">Member Email</label><input type="email" id="sub-email" placeholder="guest@example.kz" required></div>
+              <div class="field"><label for="sub-name">Full Name</label><input type="text" id="sub-name" placeholder="Sultan Abikhanov" required></div>
+              <div class="field">
+                <label for="sub-plan">Subscription Plan</label>
+                <select id="sub-plan">
+                  <option value="Smart Explorer (Free)">Smart Explorer · Free Newsletter</option>
+                  <option value="Business Pro ($19/mo)">Business Pro · $19/mo (10% off + Late Checkout)</option>
+                  <option value="Royal 5★ VIP ($49/mo)">Royal 5★ VIP · $49/mo (Spa Pass + Free Upgrades)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn--teal" style="width:100%">Activate Subscription</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 3: УПРАВЛЕНИЕ РЕГИСТРАЦИЕЙ И АККАУНТАМИ ПОЛЬЗОВАТЕЛЕЙ -->
+      <div id="tab-users" class="admin-tab-panel" hidden>
+        <div class="grid grid--2" style="grid-template-columns: 1.55fr 1fr; align-items: start; gap: 1.5rem; margin-bottom: 2rem;">
+          <div class="panel">
+            <h2 style="margin-top:0;margin-bottom:.35rem">Registered Users &amp; Roles</h2>
+            <p class="muted small" style="margin-bottom:1rem">Control guest &amp; staff accounts, grant admin permissions, or suspend access.</p>
+            <div id="users-table"></div>
+          </div>
+          <div class="panel">
+            <h2 style="margin-top:0;margin-bottom:.75rem">Register New User Account</h2>
+            <form id="admin-reg-form">
+              <div class="field"><label for="reg-first">First Name</label><input type="text" id="reg-first" required></div>
+              <div class="field"><label for="reg-last">Last Name</label><input type="text" id="reg-last" required></div>
+              <div class="field"><label for="reg-email">Email</label><input type="email" id="reg-email" required></div>
+              <div class="field"><label for="reg-phone">Phone</label><input type="tel" id="reg-phone" value="+7 705 688 64 77"></div>
+              <div class="field">
+                <label for="reg-role">Account Role</label>
+                <select id="reg-role">
+                  <option value="guest">Guest (Standard Traveler)</option>
+                  <option value="staff">Staff / Site Administrator</option>
+                </select>
+              </div>
+              <button type="submit" class="btn" style="width:100%">Create &amp; Register User</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>
