@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
+# The map image was only a visual reference and is not used by the site.
+assets/kz-map.png
