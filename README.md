@@ -12,7 +12,7 @@ Add Student IDs only in the first column. Do not put student names in this READM
 |---|---|---|
 | 24B150067 | SYLIFA | Backend, PostgreSQL, authentication and security |
 | 25B150379 | hassenovv | Guest search and booking interface: quick search across cities, hotels and room categories; booking receipt and error translations (EN/RU/KZ); login page; browser tests |
-| 25B150365 | [GitHub username] | Database design, booking rules and email preview |
+| 25B150365 | zinullinn | Database schema and integrity rules; PostgreSQL-to-FastAPI connection flow and booking validation |
 | 25B150353 | [GitHub username] | Guest UI design and staff panel |
 
 ## What the system does
