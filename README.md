@@ -28,7 +28,7 @@ These are conservative code-review statuses, not a claim that the current deploy
 | Five or more functions | Partly — retest required | Registration/login, hotel browsing and filters, availability, booking, guest booking list/cancellation, staff booking/room-board operations, and recording successful or pending test payment outcomes are present in code. Payment is simulated. |
 | Multi-language | Partly | English, Russian and Kazakh options exist, but translation coverage is not yet consistent across every page. |
 | Search | Partly | City/hotel browsing, category filters, sorting and availability dates are present. Search across 2–3 different data types is not yet demonstrated. |
-| Admin panel | Partly | Staff can view bookings and room status and perform selected booking actions. Complete CRUD and some demo-only staff sections are not implemented. |
+| Admin panel | Partly | Staff can manage room inventory with staff-only, PostgreSQL-backed create/read/update/delete endpoints. Other staff sections remain demo-only, and the CRUD flow still needs a live-database smoke test. |
 
 ## Run on Windows
 

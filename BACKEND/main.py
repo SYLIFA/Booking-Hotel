@@ -228,6 +228,18 @@ class ICalImportRequest(BaseModel):
     sim_check_out: date | None = None
 
 
+class RoomCreate(BaseModel):
+    room_number: str
+    room_type_id: int
+    room_notes: str = ""
+
+
+class RoomUpdate(BaseModel):
+    room_number: str | None = None
+    room_type_id: int | None = None
+    room_notes: str | None = None
+
+
 @app.get("/")
 def root():
     return {"message": "Grand Stay Hotel Kazakhstan API is running!", "cities": len(KAZAKHSTAN_CITIES)}
@@ -493,6 +505,124 @@ def get_rooms_board(target_date: date, city: str = "Almaty", staff: dict = Depen
         }
         for r in rows
     ]
+
+
+@app.get("/api/staff/rooms")
+def list_staff_rooms(staff: dict = Depends(require_staff)):
+    conn = get_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            SELECT r.room_id, r.room_number, r.room_type_id, rt.type_name,
+                   rt.price_per_night, r.room_notes
+            FROM rooms r
+            JOIN room_types rt ON rt.room_type_id = r.room_type_id
+            ORDER BY r.room_number;
+        """)
+        return cur.fetchall()
+    finally:
+        cur.close()
+        conn.close()
+
+
+@app.post("/api/staff/rooms", status_code=201)
+def create_staff_room(data: RoomCreate, staff: dict = Depends(require_staff)):
+    room_number = data.room_number.strip()
+    if not room_number or len(room_number) > 10:
+        raise HTTPException(status_code=400, detail="Room number must contain 1 to 10 characters.")
+
+    conn = get_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT 1 FROM room_types WHERE room_type_id = %s;", (data.room_type_id,))
+        if not cur.fetchone():
+            raise HTTPException(status_code=400, detail="Selected room type does not exist.")
+        cur.execute("""
+            INSERT INTO rooms (room_number, room_type_id, room_notes)
+            VALUES (%s, %s, %s)
+            RETURNING room_id, room_number, room_type_id, room_notes;
+        """, (room_number, data.room_type_id, data.room_notes.strip()))
+        room = cur.fetchone()
+        conn.commit()
+        return room
+    except psycopg2.IntegrityError:
+        conn.rollback()
+        raise HTTPException(status_code=409, detail="A room with this number already exists.")
+    finally:
+        cur.close()
+        conn.close()
+
+
+@app.patch("/api/staff/rooms/{room_id}")
+def update_staff_room(room_id: int, data: RoomUpdate, staff: dict = Depends(require_staff)):
+    fields = data.model_fields_set
+    if not fields:
+        raise HTTPException(status_code=400, detail="Provide at least one room field to update.")
+
+    updates = {}
+    if "room_number" in fields:
+        if data.room_number is None:
+            raise HTTPException(status_code=400, detail="Room number cannot be empty.")
+        room_number = data.room_number.strip()
+        if not room_number or len(room_number) > 10:
+            raise HTTPException(status_code=400, detail="Room number must contain 1 to 10 characters.")
+        updates["room_number"] = room_number
+    if "room_type_id" in fields:
+        if data.room_type_id is None:
+            raise HTTPException(status_code=400, detail="Room type is required.")
+        updates["room_type_id"] = data.room_type_id
+    if "room_notes" in fields:
+        if data.room_notes is None:
+            raise HTTPException(status_code=400, detail="Room notes cannot be null.")
+        updates["room_notes"] = data.room_notes.strip()
+
+    conn = get_db()
+    cur = conn.cursor()
+    try:
+        if "room_type_id" in updates:
+            cur.execute("SELECT 1 FROM room_types WHERE room_type_id = %s;", (updates["room_type_id"],))
+            if not cur.fetchone():
+                raise HTTPException(status_code=400, detail="Selected room type does not exist.")
+        assignments = ", ".join(f"{column} = %s" for column in updates)
+        values = list(updates.values()) + [room_id]
+        cur.execute(
+            f"UPDATE rooms SET {assignments} WHERE room_id = %s "
+            "RETURNING room_id, room_number, room_type_id, room_notes;",
+            values,
+        )
+        room = cur.fetchone()
+        if not room:
+            raise HTTPException(status_code=404, detail="Room not found.")
+        conn.commit()
+        return room
+    except psycopg2.IntegrityError:
+        conn.rollback()
+        raise HTTPException(status_code=409, detail="A room with this number already exists.")
+    finally:
+        cur.close()
+        conn.close()
+
+
+@app.delete("/api/staff/rooms/{room_id}")
+def delete_staff_room(room_id: int, staff: dict = Depends(require_staff)):
+    conn = get_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("DELETE FROM rooms WHERE room_id = %s RETURNING room_id;", (room_id,))
+        deleted = cur.fetchone()
+        if not deleted:
+            raise HTTPException(status_code=404, detail="Room not found.")
+        conn.commit()
+        return {"deleted": True, "room_id": room_id}
+    except psycopg2.IntegrityError:
+        conn.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="This room has booking history and cannot be deleted.",
+        )
+    finally:
+        cur.close()
+        conn.close()
 
 
 @app.patch("/api/bookings/{booking_id}/cancel")
