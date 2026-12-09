@@ -26,7 +26,7 @@ These are conservative code-review statuses, not a claim that the current deploy
 | Component | Current status | Scope / limitation |
 |---|---|---|
 | Five or more functions | Partly — retest required | Registration/login, hotel browsing and filters, availability, booking, guest booking list/cancellation, staff booking/room-board operations, and recording successful or pending test payment outcomes are present in code. Payment is simulated. |
-| Multi-language | Partly | English, Russian and Kazakh options exist, but translation coverage is not yet consistent across every page. |
+| Multi-language | Partly | English, Russian and Kazakh work on the home, booking and login pages and in the header and footer. `bookings.html`, `staff.html` and `docs.html` are still mostly English. |
 | Search | Works in browser tests | Home-page quick search covers three data types (cities, hotels, room categories) in EN, RU and KZ, plus category filters, sorting and availability dates. Covered by `tests/test_quick_search.py`; retest with the running API before the final demo. |
 | Admin panel | Partly | Staff can view bookings and room status and perform selected booking actions. Complete CRUD and some demo-only staff sections are not implemented. |
 
