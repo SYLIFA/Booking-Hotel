@@ -10,7 +10,7 @@ Add Student IDs only in the first column. Do not put student names in this READM
 
 | Student ID | GitHub username | Contribution |
 |---|---|---|
-| [Student ID] | [GitHub username] | Backend, PostgreSQL, authentication and security |
+| 24B150067 | SYLIFA | Backend, PostgreSQL, authentication and security |
 | [Student ID] | [GitHub username] | Guest search and booking interface |
 | [Student ID] | [GitHub username] | Database design, booking rules and email preview |
 | [Student ID] | [GitHub username] | Guest UI design and staff panel |
