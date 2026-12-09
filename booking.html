@@ -970,6 +970,16 @@
                 receipt_title: "Reservation Confirmed!",
                 receipt_sub: "Your booking has been atomically committed to grandstay_db with idempotency protection.",
                 btn_view_bookings: "View My Bookings",
+                rec_id: "Booking ID",
+                rec_city: "Destination City",
+                rec_hotel: "Hotel Property",
+                rec_room: "Assigned Room",
+                rec_dates: "Stay Dates",
+                rec_nights: "nights",
+                rec_total: "Locked Total Price",
+                rec_assigned: "ASSIGNED",
+                rec_status_confirmed: "CONFIRMED",
+                err_generic: "Booking creation failed. Please try again.",
                 btn_book_another: "Book Another Room",
                 summary_title: "Your booking",
                 sum_city: "City",
@@ -1038,6 +1048,16 @@
                 receipt_title: "Бронирование подтверждено!",
                 receipt_sub: "Ваша бронь атомарно зафиксирована в grandstay_db с защитой идемпотентности.",
                 btn_view_bookings: "Мои бронирования",
+                rec_id: "Номер брони",
+                rec_city: "Город",
+                rec_hotel: "Отель",
+                rec_room: "Номер",
+                rec_dates: "Даты проживания",
+                rec_nights: "ночей",
+                rec_total: "Итоговая цена",
+                rec_assigned: "НАЗНАЧЕН",
+                rec_status_confirmed: "ПОДТВЕРЖДЕНО",
+                err_generic: "Не удалось создать бронь. Попробуйте ещё раз.",
                 btn_book_another: "Забронировать ещё номер",
                 summary_title: "Ваше бронирование",
                 sum_city: "Город",
@@ -1106,6 +1126,16 @@
                 receipt_title: "Брондау расталды!",
                 receipt_sub: "Сіздің броныңыз grandstay_db дерекқорында сәтті сақталды.",
                 btn_view_bookings: "Менің брондарым",
+                rec_id: "Брондау нөмірі",
+                rec_city: "Қала",
+                rec_hotel: "Қонақүй",
+                rec_room: "Бөлме",
+                rec_dates: "Тұру күндері",
+                rec_nights: "түн",
+                rec_total: "Жалпы баға",
+                rec_assigned: "ТАҒАЙЫНДАЛДЫ",
+                rec_status_confirmed: "РАСТАЛДЫ",
+                err_generic: "Брондау жасалмады. Қайталап көріңіз.",
                 btn_book_another: "Тағы бөлме брондау",
                 summary_title: "Сіздің броныңыз",
                 sum_city: "Қала",
@@ -1576,7 +1606,7 @@
                 if (!res.ok) {
                     const errText = Array.isArray(data.detail)
                         ? data.detail.map(d => d.msg).join("; ")
-                        : (data.detail || "Booking creation failed");
+                        : (data.detail || t("err_generic"));
                     throw new Error(errText);
                 }
 
@@ -1584,14 +1614,16 @@
                 ["step-1", "step-2", "step-3"].forEach(id => document.getElementById(id).classList.add("hidden"));
                 document.getElementById("step-receipt").classList.remove("hidden");
 
-                document.getElementById("receipt-status-badge").textContent = `${booking.status || "CONFIRMED"} · ROOM #${booking.room_number || "ASSIGNED"}`;
+                const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+                const statusKey = String(booking.status || "confirmed").toLowerCase() === "confirmed" ? t("rec_status_confirmed") : String(booking.status).toUpperCase();
+                document.getElementById("receipt-status-badge").textContent = `${statusKey} · ${t("rec_room")} #${booking.room_number || t("rec_assigned")}`;
                 document.getElementById("receipt-details").innerHTML = `
-                    <div><strong>Booking ID:</strong> #${booking.booking_id}</div>
-                    <div><strong>Destination City:</strong> ${booking.city || p.city}</div>
-                    <div><strong>Hotel Property:</strong> ${p.hotelName}</div>
-                    <div><strong>Assigned Room:</strong> #${booking.room_number || "101"} (${p.roomName})</div>
-                    <div><strong>Stay Dates:</strong> ${p.checkIn} → ${p.checkOut} (${p.nights} nights)</div>
-                    <div><strong>Locked Total Price:</strong> $${Number(booking.total_price || p.total).toFixed(2)}</div>
+                    <div><strong>${t("rec_id")}:</strong> #${esc(booking.booking_id)}</div>
+                    <div><strong>${t("rec_city")}:</strong> ${esc(booking.city || p.city)}</div>
+                    <div><strong>${t("rec_hotel")}:</strong> ${esc(p.hotelName)}</div>
+                    <div><strong>${t("rec_room")}:</strong> ${booking.room_number ? "#" + esc(booking.room_number) + " " : ""}(${esc(p.roomName)})</div>
+                    <div><strong>${t("rec_dates")}:</strong> ${esc(p.checkIn)} → ${esc(p.checkOut)} (${esc(p.nights)} ${t("rec_nights")})</div>
+                    <div><strong>${t("rec_total")}:</strong> $${Number(booking.total_price || p.total).toFixed(2)}</div>
                 `;
 
                 idempotencyKey = generateIdempotencyKey();
