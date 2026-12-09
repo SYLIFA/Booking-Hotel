@@ -11,7 +11,7 @@ Add Student IDs only in the first column. Do not put student names in this READM
 | Student ID | GitHub username | Contribution |
 |---|---|---|
 | 24B150067 | SYLIFA | Backend, PostgreSQL, authentication and security |
-| 25B150379 | hassenovv | Guest search and booking interface: quick search across cities, hotels and room categories; booking receipt and error translations (EN/RU/KZ); browser tests |
+| 25B150379 | hassenovv | Guest search and booking interface: quick search across cities, hotels and room categories; booking receipt and error translations (EN/RU/KZ); login page; browser tests |
 | 25B150365 | [GitHub username] | Database design, booking rules and email preview |
 | 25B150353 | [GitHub username] | Guest UI design and staff panel |
 
@@ -28,7 +28,7 @@ These are conservative code-review statuses, not a claim that the current deploy
 | Five or more functions | Partly — retest required | Registration/login, hotel browsing and filters, availability, booking, guest booking list/cancellation, staff booking/room-board operations, and recording successful or pending test payment outcomes are present in code. Payment is simulated. |
 | Multi-language | Partly | English, Russian and Kazakh work on the home, booking and login pages and in the header and footer. `bookings.html`, `staff.html` and `docs.html` are still mostly English. |
 | Search | Works in browser tests | Home-page quick search covers three data types (cities, hotels, room categories) in EN, RU and KZ, plus category filters, sorting and availability dates. Covered by `tests/test_quick_search.py`; retest with the running API before the final demo. |
-| Admin panel | Partly | Staff can view bookings and room status and perform selected booking actions. Complete CRUD and some demo-only staff sections are not implemented. |
+| Admin panel | Partly | Staff can manage room inventory with staff-only, PostgreSQL-backed create/read/update/delete endpoints. Other staff sections remain demo-only, and the CRUD flow still needs a live-database smoke test. |
 
 ## Run on Windows
 
