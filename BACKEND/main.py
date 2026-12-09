@@ -115,6 +115,33 @@ def get_db():
     return psycopg2.connect(DB_URL, cursor_factory=RealDictCursor)
 
 
+def seed_demo_account(cur, account_type: str) -> bool:
+    prefix = f"DEMO_{account_type.upper()}"
+    email = os.environ.get(f"{prefix}_EMAIL", "").strip().lower()
+    password = os.environ.get(f"{prefix}_PASSWORD", "")
+
+    if not email and not password:
+        return False
+    if not email or not password:
+        raise RuntimeError(f"Set both {prefix}_EMAIL and {prefix}_PASSWORD to seed this demo account.")
+
+    role = "staff" if account_type == "staff" else "guest"
+    first_name = os.environ.get(f"{prefix}_FIRST_NAME", "Demo")
+    last_name = os.environ.get(f"{prefix}_LAST_NAME", account_type.title())
+    phone_number = os.environ.get(f"{prefix}_PHONE", "")
+    cur.execute("""
+        INSERT INTO users (first_name, last_name, email, phone_number, password_hash, role)
+        VALUES (%s, %s, %s, %s, %s, %s)
+        ON CONFLICT (email) DO UPDATE
+        SET first_name = EXCLUDED.first_name,
+            last_name = EXCLUDED.last_name,
+            phone_number = EXCLUDED.phone_number,
+            password_hash = EXCLUDED.password_hash,
+            role = EXCLUDED.role;
+    """, (first_name, last_name, email, phone_number, hash_password(password), role))
+    return True
+
+
 @app.on_event("startup")
 def startup_init():
     try:
@@ -122,25 +149,15 @@ def startup_init():
         cur = conn.cursor()
         cur.execute("ALTER TABLE bookings ADD COLUMN IF NOT EXISTS city VARCHAR(60) DEFAULT 'Almaty';")
 
-        admin_hash = hash_password("Admin123!")
-        guest_hash = hash_password("Guest123!")
-
-        cur.execute("""
-            INSERT INTO users (first_name, last_name, email, phone_number, password_hash, role)
-            VALUES ('Sultan', 'Abikhanov', 's_abikhanov@kbtu.kz', '+7 705 688 64 77', %s, 'staff')
-            ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, role = 'staff';
-        """, (admin_hash,))
-
-        cur.execute("""
-            INSERT INTO users (first_name, last_name, email, phone_number, password_hash, role)
-            VALUES ('Demo', 'Guest', 'guest@example.com', '+7 700 000 00 00', %s, 'guest')
-            ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, role = 'guest';
-        """, (guest_hash,))
+        seeded_accounts = [
+            seed_demo_account(cur, account_type)
+            for account_type in ("staff", "guest")
+        ]
 
         conn.commit()
         cur.close()
         conn.close()
-        print("PostgreSQL connected and demo accounts verified!")
+        print(f"PostgreSQL connected; configured demo accounts: {sum(seeded_accounts)}.")
     except Exception as e:
         print("DB startup warning:", e)
 
@@ -376,6 +393,10 @@ def create_booking(data: BookingCreate, user: dict = Depends(get_current_user)):
             RETURNING booking_id, user_id, room_id, city, check_in_date, check_out_date, total_price, status, created_at;
         """, (int(user["sub"]), room["room_id"], city, data.check_in_date, data.check_out_date, total_price, status, data.special_requests, data.idempotency_key))
         booking = cur.fetchone()
+        cur.execute("""
+            INSERT INTO payment_attempts (booking_id, status, amount)
+            VALUES (%s, %s, %s);
+        """, (booking["booking_id"], "PENDING" if status == "PENDING" else "SUCCEEDED", total_price))
         conn.commit()
         booking["room_number"] = room["room_number"]
         return booking
@@ -386,6 +407,21 @@ def create_booking(data: BookingCreate, user: dict = Depends(get_current_user)):
     finally:
         cur.close()
         conn.close()
+
+
+@app.get("/api/staff/payment-attempts")
+def get_payment_attempts_staff(staff: dict = Depends(require_staff)):
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT payment_attempt_id, booking_id, status, amount, created_at
+        FROM payment_attempts
+        ORDER BY payment_attempt_id DESC;
+    """)
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
 
 
 @app.get("/api/bookings/my")

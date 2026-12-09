@@ -1,33 +1,62 @@
-# Grand Stay Hotel
+# Grand Stay Kazakhstan — Hotel Booking System
 
-Учебный сайт бронирования отелей Казахстана: интерактивная карта, каталог отелей, регистрация и вход, бронирование, API на FastAPI и база PostgreSQL.
+> **Course / lecture:** [fill in the lecture day and time]
+> **Group:** [fill in the group number and name]
+> **Team:** [fill in the team number]
 
-## Запуск на Windows
+## Team contributions
 
-Для локального запуска понадобятся Python 3.10 или новее, PostgreSQL и Git. Установите PostgreSQL вместе с pgAdmin и запомните пароль пользователя `postgres`.
+Add Student IDs only in the first column. Do not put student names in this README table.
 
-### 1. Скачайте проект
+| Student ID | GitHub username | Contribution |
+|---|---|---|
+| [Student ID] | [GitHub username] | Backend, PostgreSQL, authentication and security |
+| [Student ID] | [GitHub username] | Guest search and booking interface |
+| [Student ID] | [GitHub username] | Database design, booking rules and email preview |
+| [Student ID] | [GitHub username] | Guest UI design and staff panel |
 
-Пока изменения находятся в открытом PR, клонируйте ветку проекта:
+## What the system does
+
+Grand Stay Kazakhstan is a course-project prototype for browsing hotel offers, registering and signing in, checking room availability, making and viewing bookings, and using a staff booking panel. The backend uses FastAPI and PostgreSQL. Payment is simulated with test inputs; email confirmation is a preview and is not sent by a live provider.
+
+## Demo component status
+
+These are conservative code-review statuses, not a claim that the current deployment has passed a fresh end-to-end test. Retest each component before the final report and update the status with evidence.
+
+| Component | Current status | Scope / limitation |
+|---|---|---|
+| Five or more functions | Partly — retest required | Registration/login, hotel browsing and filters, availability, booking, guest booking list/cancellation, staff booking/room-board operations, and recording successful or pending test payment outcomes are present in code. Payment is simulated. |
+| Multi-language | Partly | English, Russian and Kazakh options exist, but translation coverage is not yet consistent across every page. |
+| Search | Partly | City/hotel browsing, category filters, sorting and availability dates are present. Search across 2–3 different data types is not yet demonstrated. |
+| Admin panel | Partly | Staff can view bookings and room status and perform selected booking actions. Complete CRUD and some demo-only staff sections are not implemented. |
+
+## Run on Windows
+
+### Requirements
+
+- Git
+- Python 3.10 or later
+- PostgreSQL and pgAdmin
+
+### 1. Get the repository
+
+Clone the public repository's default branch:
 
 ```powershell
-git clone --branch sylifa-hotel-project-import https://github.com/SYLIFA/Booking-Hotel.git
+git clone https://github.com/SYLIFA/Booking-Hotel.git
 cd Booking-Hotel
 ```
 
-Либо на странице репозитория выберите ветку `sylifa-hotel-project-import` и скачайте ZIP именно этой ветки. После слияния PR можно будет скачивать основную ветку `main`.
+### 2. Create and seed the database
 
-### 2. Создайте и заполните базу данных
+1. In pgAdmin, connect to your local PostgreSQL server and create a database named `grandstay_db`.
+2. Select `grandstay_db`, open Query Tool, and execute `BACKEND/schema.sql`.
+3. In the same database, execute `seed/demo_inventory.sql`.
+4. If you are reusing a database created before `payment_attempts` was added, execute `BACKEND/migrations/001_payment_attempts.sql` once. For a new database, the table is already created by `BACKEND/schema.sql`.
 
-1. Откройте pgAdmin и подключитесь к локальному серверу PostgreSQL.
-2. Создайте базу с именем `grandstay_db`.
-3. Выберите `grandstay_db`, откройте Query Tool, вставьте содержимое файла `BACKEND/schema.sql` и выполните запрос.
+### 3. Install Python dependencies
 
-Схема создаёт таблицы, начальные категории номеров и номера.
-
-### 3. Установите зависимости Python
-
-Откройте PowerShell или терминал VS Code в папке проекта и выполните:
+Run these commands from the repository root:
 
 ```powershell
 python -m venv .venv
@@ -35,59 +64,59 @@ python -m venv .venv
 python -m pip install -r BACKEND\requirements.txt
 ```
 
-Если PowerShell запрещает активацию окружения, разрешите её только для текущего окна и повторите команду активации:
+If PowerShell blocks activation, allow it for the current terminal only and activate again:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Запустите API
+### 4. Configure and start the API
 
-В этом же окне укажите пароль PostgreSQL и создайте секрет для подписи сессий:
+`.env.example` lists the supported local settings. The application reads environment variables from the current terminal; it does not automatically load a `.env` file. Keep real values local and never commit them.
 
 ```powershell
-$env:DATABASE_URL = "postgresql://postgres:ВАШ_ПАРОЛЬ@localhost:5432/grandstay_db"
+$env:DATABASE_URL = "postgresql://postgres:<YOUR_LOCAL_POSTGRES_PASSWORD>@localhost:5432/grandstay_db"
 $env:JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+The guest account can be created through the registration page. To seed a local staff demo account, set its email and password in this terminal before starting the API:
+
+```powershell
+$env:DEMO_STAFF_EMAIL = "staff@example.local"
+$env:DEMO_STAFF_PASSWORD = Read-Host "Enter a local demo password"
 python BACKEND\main.py
 ```
 
-Не публикуйте свой пароль и секрет. Оставьте это окно открытым: в нём работает API на порту 8000. При успешном запуске документация API доступна по адресу <http://127.0.0.1:8000/docs>.
+Leave this terminal open. API documentation is at <http://127.0.0.1:8000/docs>; the health endpoint is <http://127.0.0.1:8000/api/health>.
 
-### 5. Запустите сайт
+### 5. Start the website
 
-Откройте **второе** окно PowerShell в корневой папке проекта и запустите статический сервер:
+Open a second PowerShell terminal in the repository root:
 
 ```powershell
 python -m http.server 8080
 ```
 
-Оставьте и это окно открытым и откройте в браузере <http://127.0.0.1:8080/>.
+Leave this terminal open and visit <http://127.0.0.1:8080/>. PostgreSQL, the API, and the website server must all be running.
 
-Оба сервера и PostgreSQL должны работать одновременно. Чтобы остановить сервер, нажмите `Ctrl+C` в соответствующем окне.
+To stop a server, press `Ctrl+C` in its terminal.
 
-### Демо-аккаунты
+## Project files
 
-- Персонал: `s_abikhanov@kbtu.kz` / `Admin123!`
-- Гость: `guest@example.com` / `Guest123!`
+- `index.html`, `booking.html`, `bookings.html`, `login.html`, `staff.html`: website pages
+- `BACKEND/main.py`: FastAPI endpoints and database operations
+- `BACKEND/schema.sql`: PostgreSQL tables and integrity constraints
+- `BACKEND/migrations/`: upgrades for an existing local database
+- `seed/demo_inventory.sql`: sample room categories and room records
+- `tests/`: focused API behavior tests
+- `css/`, `js/`, `assets/`: website styles, scripts and images
+- `docs/`: project notes and report-supporting documentation
+- `docs.html`: project overview, data model, plan, and team roles
 
-API проверяет и создаёт эти демо-аккаунты при старте. Используйте их только для демонстрации проекта.
+## Security notes
 
-## Если что-то не запускается
-
-- Убедитесь, что служба PostgreSQL запущена, база `grandstay_db` создана, а файл `BACKEND/schema.sql` выполнен.
-- Если API сообщает об отсутствующих настройках, задайте `DATABASE_URL` и `JWT_SECRET` в том же окне, где запускаете `python BACKEND\main.py`.
-- Если сайт не открывается, проверьте, что второй сервер работает, и используйте `http://127.0.0.1:8080/`, а не открывайте `index.html` напрямую через проводник.
-- Если порт занят, закройте другой локальный сервер или замените порт в команде запуска и адресе браузера.
-
-## Страницы и файлы проекта
-
-- `index.html`: главная страница, поиск и интерактивная карта Казахстана.
-- `booking.html`: форма бронирования.
-- `bookings.html`: бронирования гостя.
-- `login.html`: вход и регистрация.
-- `staff.html`: панель персонала.
-- `docs.html` и `docs/`: документация проекта.
-- `BACKEND/main.py`: FastAPI API.
-- `BACKEND/schema.sql`: схема PostgreSQL и начальные данные.
-- `css/`, `js/`, `assets/`: стили, логика сайта и изображения.
+- Never commit `.env`, passwords, API keys, database URLs with real credentials, or personal account credentials.
+- Use only local demo accounts for a presentation. Do not reuse personal passwords.
+- Payment tokens are test inputs; this project does not process real card payments.
+- Email is displayed as a preview; it is not delivered through an email provider.

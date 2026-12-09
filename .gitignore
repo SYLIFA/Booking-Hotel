@@ -1,7 +1,15 @@
 .env
+.env.*
+!.env.example
 .venv/
 __pycache__/
 *.py[cod]
+
+# Local defense handouts are not part of the application source.
+docs/DEFENSE_ABIKHANOV_SULTAN.docx
+docs/DEFENSE_ABIKHANOV_SULTAN.html
+docs/DEFENSE_ABIKHANOV_SULTAN_PRINTABLE.docx
+docs/DEFENSE_VAIBPRO_PRINTABLE.docx
 
 # The map image was only a visual reference and is not used by the site.
 assets/kz-map.png
