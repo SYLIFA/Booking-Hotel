@@ -386,6 +386,7 @@ a:hover { color: var(--accent-hover); }
   color: #fff;
   box-shadow: 0 10px 22px rgba(14, 42, 40, 0.28);
 }
+.btn[hidden] { display: none; }
 .btn--ghost { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: none; }
 .btn--ghost:hover:not(:disabled) { background: var(--surface-2); border-color: #cfc6b4; box-shadow: none; }
 .btn--danger { background: var(--bad-bg); color: var(--bad); border-color: #f3c4c4; box-shadow: none; }
