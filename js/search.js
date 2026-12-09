@@ -378,7 +378,7 @@
         return '<span class="amenity-pill">' + UI.esc(am) + '</span>';
       }).join('');
 
-      return '<article class="card room-card">' +
+      return '<article class="card room-card" data-hotel-card="' + UI.esc(h.id) + '">' +
         '<div class="room-card__media" data-preview="' + UI.esc(h.id) + '" data-orig-idx="' + h._origIdx + '">' +
           '<img src="' + mainPhoto + '" alt="' + UI.esc(h.name + ' ' + localizedCity) + '">' +
           '<span class="room-card__badge' + badgeClass + '">' + UI.esc(h.tierLabel) + '</span>' +
@@ -517,6 +517,32 @@
     updateCityHeader();
     renderHotels();
   });
+
+  // Hooks used by js/global-search.js (the quick search box on the home page).
+  window.GSHome = {
+    cityNames: function (name) { return CITY_LOCALIZED[name] || { en: name, ru: name, kz: name }; },
+    cityLabel: cityLabel,
+    selectCity: function (name) {
+      selectCity(name);
+      const sec = UI.$('#rooms-heading');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    showTier: function (tier) {
+      syncTierUI(tier);
+      renderHotels();
+      const sec = UI.$('#rooms-heading');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    focusHotel: function (id) {
+      syncTierUI('all');
+      renderHotels();
+      const card = UI.$('[data-hotel-card="' + id + '"]');
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('is-flash');
+      setTimeout(function () { card.classList.remove('is-flash'); }, 2200);
+    }
+  };
 
   renderMapRoutes();
   updateCityHeader();

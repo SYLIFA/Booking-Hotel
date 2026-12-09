@@ -117,6 +117,17 @@
 
         <!-- НИЖНИЙ БЛОК: ФИЛЬТРЫ И ПОИСК ОТЕЛЕЙ -->
         <div class="hero-search-dock">
+          <!-- QUICK SEARCH: one box that searches 3 kinds of data (cities, hotels, room categories) -->
+          <div class="gsearch" id="gsearch">
+            <label class="gsearch__label" for="gs-input" data-i18n="srch_label">Quick search</label>
+            <div class="gsearch__box">
+              <span class="gsearch__icon" aria-hidden="true">&#9906;</span>
+              <input id="gs-input" type="search" autocomplete="off" spellcheck="false"
+                     role="combobox" aria-expanded="false" aria-controls="gs-list" aria-autocomplete="list" placeholder="Search a city, hotel or room category…">
+              <button type="button" class="gsearch__clear" id="gs-clear" hidden aria-label="Clear search">&times;</button>
+            </div>
+            <div class="gsearch__panel" id="gs-list" role="listbox" hidden></div>
+          </div>
           <div class="quick-dates" id="quick-dates">
             <button type="button" class="quick-pill is-active" data-days-offset="1" data-nights="3" data-i18n="qd_1">Tomorrow · 3 nights</button>
             <button type="button" class="quick-pill" data-days-offset="1" data-nights="1" data-i18n="qd_2">Quick Stay · 1 night</button>
@@ -233,5 +244,6 @@
   <script src="js/api.js"></script>
   <script src="js/common.js?v=20261124-map"></script>
   <script src="js/search.js?v=20261124-map"></script>
+  <script src="js/global-search.js?v=20261210"></script>
 </body>
 </html>
