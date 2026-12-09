@@ -14,36 +14,32 @@
     <div class="container">
       <div class="grid grid--2" style="max-width:860px;margin:0 auto;align-items:start">
         <div class="panel">
-          <p class="eyebrow">Welcome back</p>
-          <h1>Sign in</h1>
+          <p class="eyebrow" data-i18n="lg_welcome">Welcome back</p>
+          <h1 data-i18n="lg_signin">Sign in</h1>
           <form id="login-form">
-            <div class="field"><label for="l-email">Email</label><input type="email" id="l-email" value="s_abikhanov@kbtu.kz" required></div>
-            <div class="field"><label for="l-pass">Password</label><input type="password" id="l-pass" value="Admin123!" required></div>
+            <div class="field"><label for="l-email" data-i18n="lg_email">Email</label><input type="email" id="l-email" autocomplete="username" required></div>
+            <div class="field"><label for="l-pass" data-i18n="lg_pass">Password</label><input type="password" id="l-pass" autocomplete="current-password" required></div>
             <p id="login-err" class="field__error" role="alert"></p>
-            <button type="submit" class="btn" style="width:100%">Sign in</button>
+            <button type="submit" class="btn" style="width:100%" data-i18n="lg_signin_btn">Sign in</button>
           </form>
-          <div style="margin-top:1rem;padding:.75rem;background:var(--bg);border-radius:10px;font-size:.82rem">
-            <strong>Demo accounts:</strong><br>
-            Admin / Staff: <code>s_abikhanov@kbtu.kz</code> / <code>Admin123!</code><br>
-            Guest: <code>guest@example.com</code> / <code>Guest123!</code>
-          </div>
+          <div style="margin-top:1rem;padding:.75rem;background:var(--bg);border-radius:10px;font-size:.82rem" data-i18n="lg_accounts_note">New guests can create an account on the right. Staff accounts are set up by the system administrator.</div>
         </div>
 
         <div class="panel">
-          <p class="eyebrow">New guest</p>
-          <h2>Create an account</h2>
+          <p class="eyebrow" data-i18n="lg_new">New guest</p>
+          <h2 data-i18n="lg_create">Create an account</h2>
           <form id="reg-form">
-            <div class="field"><label for="r-first">First name</label><input type="text" id="r-first" minlength="2" required></div>
-            <div class="field"><label for="r-last">Last name</label><input type="text" id="r-last" minlength="2" required></div>
-            <div class="field"><label for="r-email">Email</label><input type="email" id="r-email" required></div>
-            <div class="field"><label for="r-phone">Phone</label><input type="tel" id="r-phone" placeholder="+7 705 688 64 77"></div>
-            <div class="field"><label for="r-pass">Password (min 8 chars)</label><input type="password" id="r-pass" minlength="8" required></div>
+            <div class="field"><label for="r-first" data-i18n="lg_first">First name</label><input type="text" id="r-first" minlength="2" required></div>
+            <div class="field"><label for="r-last" data-i18n="lg_last">Last name</label><input type="text" id="r-last" minlength="2" required></div>
+            <div class="field"><label for="r-email" data-i18n="lg_email">Email</label><input type="email" id="r-email" required></div>
+            <div class="field"><label for="r-phone" data-i18n="lg_phone">Phone</label><input type="tel" id="r-phone" placeholder="+7 705 688 64 77"></div>
+            <div class="field"><label for="r-pass" data-i18n="lg_pass_min">Password (min 8 chars)</label><input type="password" id="r-pass" minlength="8" required></div>
             <label style="display:flex;align-items:flex-start;gap:.55rem;font-size:.84rem;color:var(--muted);margin:.6rem 0 1rem;cursor:pointer">
               <input type="checkbox" id="r-subscribe" checked style="margin-top:.2rem">
-              <span>Subscribe to <strong>Grand Stay Club</strong> (10% member discount &amp; priority check-in across 15 cities)</span>
+              <span data-i18n="lg_club">Subscribe to Grand Stay Club (10% member discount &amp; priority check-in across 15 cities)</span>
             </label>
             <p id="reg-err" class="field__error" role="alert"></p>
-            <button type="submit" class="btn btn--teal" style="width:100%">Create account</button>
+            <button type="submit" class="btn btn--teal" style="width:100%" data-i18n="lg_create_btn">Create account</button>
           </form>
         </div>
       </div>
@@ -66,7 +62,7 @@
           const response = await API.login(UI.$('#l-email').value.trim(), UI.$('#l-pass').value);
           location.href = response.user.role === 'staff' ? 'staff.html' : 'bookings.html';
         } catch (err) {
-          UI.$('#login-err').textContent = err.message || 'Could not sign in. Please try again.';
+          UI.$('#login-err').textContent = err.message || window.I18N.t('lg_err_signin', 'Could not sign in. Please try again.');
         } finally {
           submit.disabled = false;
         }
@@ -108,7 +104,7 @@
 
           location.href = 'bookings.html';
         } catch (err) {
-          UI.$('#reg-err').textContent = err.message || 'Could not create your account. Please try again.';
+          UI.$('#reg-err').textContent = err.message || window.I18N.t('lg_err_create', 'Could not create your account. Please try again.');
         } finally {
           submit.disabled = false;
         }
