@@ -125,7 +125,7 @@
     return out;
   }
 
-  const ICON = { city: '&#9873;', hotel: '&#9962;', room: '&#9733;' };
+  const ICON = { city: '&#9873;', hotel: '&#127976;', room: '&#9733;' };
   let flat = [];
   let active = -1;
 
