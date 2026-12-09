@@ -219,6 +219,30 @@
     return request('/api/staff/rooms-board?target_date=' + dateISO + '&city=' + encodeURIComponent(city || 'Almaty'));
   }
 
+  async function listStaffRooms() {
+    return request('/api/staff/rooms');
+  }
+
+  async function createStaffRoom(room) {
+    return request('/api/staff/rooms', {
+      method: 'POST',
+      body: JSON.stringify(room)
+    });
+  }
+
+  async function updateStaffRoom(id, room) {
+    return request('/api/staff/rooms/' + encodeURIComponent(id), {
+      method: 'PATCH',
+      body: JSON.stringify(room)
+    });
+  }
+
+  async function deleteStaffRoom(id) {
+    return request('/api/staff/rooms/' + encodeURIComponent(id), {
+      method: 'DELETE'
+    });
+  }
+
   async function syncBookingComIcal(payload) {
     return request('/api/staff/ical/import', {
       method: 'POST',
@@ -243,6 +267,8 @@
     createBooking: createBooking, getMyBookings: getMyBookings,
     cancelBooking: cancelBooking, confirmAtDesk: confirmAtDesk,
     listBookings: listBookings, listRoomsForDate: listRoomsForDate,
+    listStaffRooms: listStaffRooms, createStaffRoom: createStaffRoom,
+    updateStaffRoom: updateStaffRoom, deleteStaffRoom: deleteStaffRoom,
     syncBookingComIcal: syncBookingComIcal,
     seedDemo: async function () { return true; },
     resetDemo: async function () { return true; },

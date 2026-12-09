@@ -45,6 +45,8 @@
   const SUBS_KEY = 'gs_admin_subscriptions_v1';
   const USERS_KEY = 'gs_admin_users_v1';
   const FALLBACK_BOOKINGS_KEY = 'gs_staff_bookings_fallback_v1';
+  let roomInventory = [];
+  let editingRoomId = null;
 
   function loadSubs() {
     try {
@@ -207,6 +209,49 @@
       }).join('') + '</tbody></table></div>';
   }
 
+  async function renderRoomInventory() {
+    const box = $('#rooms-crud-table');
+    const typeSelect = $('#room-type');
+    if (!box || !typeSelect) return;
+
+    const results = await Promise.all([API.listStaffRooms(), API.getRoomTypes()]);
+    roomInventory = results[0];
+    const types = results[1];
+    typeSelect.innerHTML = types.map(function (type) {
+      return '<option value="' + Number(type.room_type_id) + '">' +
+        esc(type.type_name) + ' · ' + money(type.price_per_night) + ' / night</option>';
+    }).join('');
+
+    box.innerHTML = roomInventory.length
+      ? '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr>' +
+        '<th style="' + TH_STYLE + '">Room</th>' +
+        '<th style="' + TH_STYLE + '">Type / rate</th>' +
+        '<th style="' + TH_STYLE + '">Staff notes</th>' +
+        '<th style="' + TH_STYLE + '">Actions</th>' +
+        '</tr></thead><tbody>' +
+        roomInventory.map(function (room) {
+          return '<tr>' +
+            '<td style="' + TD_STYLE + '"><strong>' + esc(room.room_number) + '</strong></td>' +
+            '<td style="' + TD_STYLE + '">' + esc(room.type_name) + '<br><span class="small muted">' + money(room.price_per_night) + ' / night</span></td>' +
+            '<td style="' + TD_STYLE + '">' + esc(room.room_notes || '—') + '</td>' +
+            '<td style="' + TD_STYLE + '"><div style="display:flex;gap:.35rem;flex-wrap:wrap">' +
+              '<button type="button" class="btn btn--sm btn--ghost" data-edit-room="' + Number(room.room_id) + '">Edit</button>' +
+              '<button type="button" class="btn btn--sm btn--danger" data-delete-room="' + Number(room.room_id) + '">Delete</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<div class="empty">No rooms found. Add the first room with the form.</div>';
+  }
+
+  function resetRoomForm() {
+    const form = $('#room-inventory-form');
+    if (form) form.reset();
+    editingRoomId = null;
+    if ($('#room-form-title')) $('#room-form-title').textContent = 'Add a room';
+    if ($('#room-save-button')) $('#room-save-button').textContent = 'Create room';
+    if ($('#room-cancel-edit')) $('#room-cancel-edit').hidden = true;
+  }
+
   async function renderAll() {
     try {
       const bookings = await loadBookingsSafe();
@@ -260,6 +305,7 @@
 
       renderSubscriptions();
       renderUsers();
+      await renderRoomInventory();
     } catch (err) {
       notify(err.message, 'bad');
     }
@@ -321,6 +367,69 @@
       }
     }
   });
+
+  document.addEventListener('click', async function (e) {
+    const editButton = e.target.closest('button[data-edit-room]');
+    if (editButton) {
+      const room = roomInventory.find(function (item) {
+        return Number(item.room_id) === Number(editButton.dataset.editRoom);
+      });
+      if (!room) return;
+      editingRoomId = Number(room.room_id);
+      $('#room-number').value = room.room_number;
+      $('#room-type').value = String(room.room_type_id);
+      $('#room-notes').value = room.room_notes || '';
+      $('#room-form-title').textContent = 'Edit room ' + room.room_number;
+      $('#room-save-button').textContent = 'Save changes';
+      $('#room-cancel-edit').hidden = false;
+      $('#room-number').focus();
+      return;
+    }
+
+    const deleteButton = e.target.closest('button[data-delete-room]');
+    if (!deleteButton) return;
+    const roomId = Number(deleteButton.dataset.deleteRoom);
+    if (!window.confirm('Delete this room? Rooms with booking history cannot be deleted.')) return;
+    try {
+      await API.deleteStaffRoom(roomId);
+      notify('Room deleted');
+      resetRoomForm();
+      await renderRoomInventory();
+    } catch (err) {
+      notify(err.message, 'bad');
+    }
+  });
+
+  const roomForm = $('#room-inventory-form');
+  if (roomForm) {
+    roomForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const payload = {
+        room_number: $('#room-number').value.trim(),
+        room_type_id: Number($('#room-type').value),
+        room_notes: $('#room-notes').value.trim()
+      };
+      try {
+        if (editingRoomId === null) {
+          await API.createStaffRoom(payload);
+          notify('Room created');
+        } else {
+          await API.updateStaffRoom(editingRoomId, payload);
+          notify('Room updated');
+        }
+        resetRoomForm();
+        await renderRoomInventory();
+      } catch (err) {
+        notify(err.message, 'bad');
+      }
+    });
+  }
+  if ($('#room-cancel-edit')) {
+    $('#room-cancel-edit').addEventListener('click', resetRoomForm);
+  }
+  if ($('#btn-refresh-rooms')) {
+    $('#btn-refresh-rooms').addEventListener('click', renderRoomInventory);
+  }
 
   const subForm = $('#sub-add-form');
   if (subForm) {

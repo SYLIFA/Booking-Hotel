@@ -19,8 +19,9 @@
         </div>
         <div class="tier-pills" id="admin-tabs">
           <button type="button" class="tier-pill is-active" data-admin-tab="bookings">1 · Bookings &amp; Rooms</button>
-          <button type="button" class="tier-pill" data-admin-tab="subscriptions">2 · Subscriptions &amp; Club</button>
-          <button type="button" class="tier-pill" data-admin-tab="users">3 · Users &amp; Registration</button>
+          <button type="button" class="tier-pill" data-admin-tab="inventory">2 · Room Inventory CRUD</button>
+          <button type="button" class="tier-pill" data-admin-tab="subscriptions">3 · Subscriptions &amp; Club</button>
+          <button type="button" class="tier-pill" data-admin-tab="users">4 · Users &amp; Registration</button>
         </div>
       </div>
 
@@ -38,6 +39,42 @@
             </div>
           </div>
           <div id="bookings-table"></div>
+        </div>
+      </div>
+
+      <div id="tab-inventory" class="admin-tab-panel" hidden>
+        <div class="grid grid--2" style="grid-template-columns: 1.4fr 1fr; align-items: start; gap: 1.5rem;">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem">
+              <div>
+                <h2 style="margin:0">Room inventory</h2>
+                <p class="muted small" style="margin:.35rem 0 0">Changes are saved in PostgreSQL. Rooms with booking history cannot be deleted.</p>
+              </div>
+              <button type="button" class="btn btn--sm btn--ghost" id="btn-refresh-rooms">Refresh</button>
+            </div>
+            <div id="rooms-crud-table"></div>
+          </div>
+          <div class="panel">
+            <h2 id="room-form-title" style="margin-top:0">Add a room</h2>
+            <form id="room-inventory-form">
+              <div class="field">
+                <label for="room-number">Room number</label>
+                <input type="text" id="room-number" maxlength="10" required>
+              </div>
+              <div class="field">
+                <label for="room-type">Room type</label>
+                <select id="room-type" required></select>
+              </div>
+              <div class="field">
+                <label for="room-notes">Staff notes</label>
+                <textarea id="room-notes" rows="3"></textarea>
+              </div>
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                <button type="submit" class="btn btn--teal" id="room-save-button">Create room</button>
+                <button type="button" class="btn btn--ghost" id="room-cancel-edit" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
 
