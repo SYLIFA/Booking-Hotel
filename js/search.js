@@ -489,7 +489,7 @@
     const coutVal = cout ? cout.value : U.addDays(today, 4);
 
     if (!U.isISO(cinVal) || !U.isISO(coutVal) || U.nightsBetween(cinVal, coutVal) < 1) {
-      if (err) err.textContent = 'Please choose a valid check-in and check-out date.';
+      if (err) err.textContent = tr('err_dates_home', 'Please choose a valid check-in and check-out date.');
       renderHotels();
       return;
     }
