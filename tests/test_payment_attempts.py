@@ -96,6 +96,17 @@ class PaymentAttemptTests(unittest.TestCase):
         self.assertEqual(self.cursor.execute.call_count, 1)
         self.connection.commit.assert_not_called()
 
+    def test_idempotency_key_does_not_expose_another_users_booking(self):
+        self.cursor.fetchone.return_value = self.booking.copy()
+
+        with self.assertRaises(HTTPException) as raised:
+            main.create_booking(self.create_request(), {"sub": "99", "role": "guest"})
+
+        self.assertEqual(raised.exception.status_code, 409)
+        self.assertEqual(raised.exception.detail, "Ключ запроса уже использован.")
+        self.assertEqual(self.cursor.execute.call_count, 1)
+        self.connection.commit.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

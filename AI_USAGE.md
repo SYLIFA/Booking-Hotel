@@ -22,3 +22,11 @@ Used by Khassen Iliyas (25B150379, GitHub `hassenovv`) for his part of the proje
 
 The real backend (FastAPI, PostgreSQL) was not run while this code was written, so a full run with the live API is still needed before the demo.
 
+## Nursultan Zinullin (25B150365, GitHub `zinullinn`): database and booking rules
+
+| Task | AI tool | What the AI assisted with | Human review or verification |
+|---|---|---|---|
+| Database design and booking rules | Claude and Gemini | Exploring PostgreSQL table relationships, constraints, and ways to prevent invalid or overlapping bookings | Nursultan selected the project design and is responsible for explaining the final schema and checking that the ER diagram matches the SQL files. |
+| Review of database-backed booking flow | OpenAI Codex | Reviewing the SQL/API flow, identifying that an idempotency replay could return another guest's booking, and preparing an ownership check with a regression test | The code change and test result are documented in the matching GitHub commit. The regression test uses a mocked database; it does not prove live PostgreSQL behavior. Nursultan must review and be able to explain the change before submission. |
+| Report preparation | OpenAI Codex | Summarizing the schema, relationships, and personal evidence against the individual report template | Nursultan must verify personal claims and sign the report only after reviewing its contents. |
+

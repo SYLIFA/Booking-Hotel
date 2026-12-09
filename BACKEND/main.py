@@ -358,6 +358,8 @@ def create_booking(data: BookingCreate, user: dict = Depends(get_current_user)):
         cur.execute("SELECT * FROM bookings WHERE idempotency_key = %s;", (data.idempotency_key,))
         existing = cur.fetchone()
         if existing:
+            if str(existing["user_id"]) != str(user.get("sub")):
+                raise HTTPException(status_code=409, detail="Ключ запроса уже использован.")
             return {"message": "Повторный запрос распознан (идемпотентность)", "booking": existing}
 
         order_clause = "ASC" if "quiet" in data.special_requests.lower() else "DESC"
