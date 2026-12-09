@@ -1,8 +1,8 @@
 # Grand Stay Kazakhstan — Hotel Booking System
 
-> **Course / lecture:** [fill in the lecture day and time]
+> **Course / lecture:** Introduction to Information Systems, Thursday 13:00
 > **Group:** [fill in the group number and name]
-> **Team:** [fill in the team number]
+> **Team:** 4
 
 ## Team contributions
 
@@ -12,8 +12,8 @@ Add Student IDs only in the first column. Do not put student names in this READM
 |---|---|---|
 | 24B150067 | SYLIFA | Backend, PostgreSQL, authentication and security |
 | 25B150379 | hassenovv | Guest search and booking interface: quick search across cities, hotels and room categories; booking receipt and error translations (EN/RU/KZ); browser tests |
-| [Student ID] | [GitHub username] | Database design, booking rules and email preview |
-| [Student ID] | [GitHub username] | Guest UI design and staff panel |
+| 25B150365 | [GitHub username] | Database design, booking rules and email preview |
+| 25B150353 | [GitHub username] | Guest UI design and staff panel |
 
 ## What the system does
 
