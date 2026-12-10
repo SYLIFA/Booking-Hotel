@@ -1,7 +1,7 @@
 import os
 import unittest
 from datetime import date
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
 os.environ.setdefault("JWT_SECRET", "test-secret")
@@ -16,8 +16,12 @@ class PaymentAttemptTests(unittest.TestCase):
         self.cursor = Mock()
         self.connection = Mock()
         self.connection.cursor.return_value = self.cursor
-        self.original_get_db = main.get_db
-        main.get_db = Mock(return_value=self.connection)
+
+        self.get_db_patcher = patch.object(
+            main, "get_db", return_value=self.connection
+        )
+        self.get_db_patcher.start()
+        self.addCleanup(self.get_db_patcher.stop)
         self.room = {
             "room_id": 7,
             "room_number": "101",
